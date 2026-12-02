@@ -22,5 +22,5 @@ Program pemesanan makanan mandiri dan pengelolaan operasional kasir warteg berba
 
 1. *Clone repository* ini:
    ```bash
-   git clone [https://github.com/username-kalian/wartegin.git](https://github.com/username-kalian/wartegin.git)
+   git clone https://github.com/ShaniElbar/WartegIn.git
    cd wartegin
