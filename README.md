@@ -36,10 +36,10 @@ Repository ini merupakan proyek kelompok mata kuliah Algoritma dan Pemrograman y
 |---|---|---|
 | 1 | Raditya Effendy | RE |
 | 2 | Dwiki Novaturahman | DN |
-| 3 | Muhmad Fayaz Riski | MFR |
-| 4 | Chaeza Ibnu Akbar | CIA |
-| 5 | Abit Rahmat Maulana | ARM |
-| 6 | Agung Yonisa Putra | AYP |
+| 3 | Muhmad Fayaz Riski | MF |
+| 4 | Chaeza Ibnu Akbar | CI |
+| 5 | Abit Rahmat Maulana | AR |
+| 6 | Agung Yonisa Putra | AY |
 
 ## 📌 Deskripsi Proyek
 
