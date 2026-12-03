@@ -6,13 +6,15 @@ using namespace std;
 const string USERNAME_ADMIN = "admin";
 const string PASSWORD_ADMIN = "password123";
 
-struct Menu {
+struct Menu
+{
     string nama_menu;
     int stok;
     int harga;
 };
 
-struct Keranjang {
+struct Keranjang
+{
     string nama_menu;
     int porsi;
     int harga_menu;
@@ -31,15 +33,15 @@ Menu listMenu[] = {
     {"Sayur Sop", 20, 4000},
     {"Usus Goreng", 20, 3000},
     {"Kerupuk Putih", 40, 2000},
-    {"Es Teh Manis", 35, 3500}
-};
+    {"Es Teh Manis", 35, 3500}};
 
 int jumlahmenu = sizeof(listMenu) / sizeof(listMenu[0]);
 
 Keranjang listKeranjang[100]; // Diberi kapasitas 100 agar tidak error compile
 
 // fungsi tampilan awal program
-void tampilkanmenu() {
+void tampilkanmenu()
+{
     system("cls"); // Bersihkan layar sebelum tampilkan menu
 
     cout << "\n";
@@ -49,15 +51,18 @@ void tampilkanmenu() {
     cout << "No\tNama Menu\t\tHarga\t\tStok\n";
     cout << "------------------------------------------------\n";
 
-    for (int i = 0; i < jumlahmenu; i++) {
+    for (int i = 0; i < jumlahmenu; i++)
+    {
         cout << i + 1 << "\t"
              << listMenu[i].nama_menu << "\t\t"
              << "Rp" << listMenu[i].harga << "\t\t";
 
-        if (listMenu[i].stok > 0) {
+        if (listMenu[i].stok > 0)
+        {
             cout << listMenu[i].stok << endl;
         }
-        else {
+        else
+        {
             cout << "Habis" << endl;
         }
     }
@@ -65,10 +70,12 @@ void tampilkanmenu() {
 }
 
 // ------------- Khusus Kode customer --------------- //
-void menuutama() {
+void menuutama()
+{
     int pilihan;
 
-    do {
+    do
+    {
         system("cls"); // Bersihkan layar setiap tampilkan Menu Customer
         cout << "\n========================================\n";
         cout << "             MENU CUSTOMER\n";
@@ -79,14 +86,17 @@ void menuutama() {
         cout << "  Pilih menu: ";
         cin >> pilihan;
 
-        if (pilihan == 1) {
+        if (pilihan == 1)
+        {
             tampilkanmenu();
             system("pause"); // Tahan layar agar daftar menu terbaca sebelum cls lagi
         }
-        else if (pilihan == 2) {
+        else if (pilihan == 2)
+        {
             cout << "\nKembali ke menu awal.\n";
         }
-        else {
+        else
+        {
             cout << "\nPilihan tidak valid!\n";
             system("pause");
         }
@@ -95,10 +105,12 @@ void menuutama() {
 }
 
 // tampilan menu wartegin
-void menuawal() {
+void menuawal()
+{
     int pilihan;
 
-    do {
+    do
+    {
         system("cls"); // Bersihkan layar setiap tampilkan Menu Awal
         cout << "\n========================================\n";
         cout << "             WARTEG IN\n";
@@ -111,47 +123,96 @@ void menuawal() {
         cout << "  Pilih menu: ";
         cin >> pilihan;
 
-        switch (pilihan) {
-            case 1:
-                menuutama();
-                break;
+        switch (pilihan)
+        {
+        case 1:
+            menuutama();
+            break;
 
-            case 2:
-                // yang tugas admin tolong fungsinya
-                break;
+        case 2:
+            // yang tugas admin tolong fungsinya
+            break;
 
-            case 3:
-                system("cls");
-                cout << "\nTerima kasih telah menggunakan Warteg In.\n";
-                break;
+        case 3:
+            system("cls");
+            cout << "\nTerima kasih telah menggunakan Warteg In.\n";
+            break;
 
-            default:
-                cout << "\nPilihan tidak valid! Silakan pilih 1, 2, atau 3.\n";
-                system("pause");
-                break;
+        default:
+            cout << "\nPilihan tidak valid! Silakan pilih 1, 2, atau 3.\n";
+            system("pause");
+            break;
         }
 
     } while (pilihan != 3);
 }
+
+// Fitur no 3
+
+void pilihLayanan()
+{
+    int pilihan;
+    cout << "Pilih Layanan";
+    cout << "1. Dine In";
+    cout << "3. Take Away";
+    cout << "Pilih : ";
+    cin >> pilihan;
+
+    while (true)
+    {
+        if (pilihan == 1)
+        {
+            rincian(pilihan);
+        }
+
+        if (pilihan == 2)
+        {
+            rincian(pilihan);
+        }
+
+        if (pilihan < 1 && pilihan > 2)
+        {
+            cout << "Pilihan Tidak Valid";
+        }
+    }
+}
+
+void rincian(int pilihan)
+{
+    if (pilihan == 1)
+    {
+        cout << "Makan Di Tempat";
+        
+    }
+    if (pilihan == 2)
+    {
+        cout << "Makan Di Bungkus";
+
+    }
+}
+
 // ------------- Akhir Khusus Kode Pelangan -------------- //
 
 // JANGAN DI ISI DISINI!
 
 // ----------------- Khusus Kode Admin -------------------- //
-bool login(string username, string password) {
+bool login(string username, string password)
+{
     return (username == USERNAME_ADMIN && password == PASSWORD_ADMIN);
 }
 
-void ubahMenu(int id_menu) {
+void ubahMenu(int id_menu)
+{
     // input untuk nama menu, stok terbaru dan harga
 }
 // ----------------- Akhir Khusus Kode Admin ----------------- //
 
-void tampilkanMenuUtama() {
-    
+void tampilkanMenuUtama()
+{
 }
 
-int main() {
+int main()
+{
     menuawal();
     return 0;
 }
