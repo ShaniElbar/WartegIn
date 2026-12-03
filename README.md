@@ -8,10 +8,10 @@ Program pemesanan makanan mandiri dan pengelolaan operasional kasir warteg berba
 | :---: | :--- | :---: | :---: |
 | 1 | Raditya Dwi Effendy | 2607411054 | `RE` |
 | 2 | Dwiki Novaturrahman | 2607411079 | `DN` |
-| 3 | Muhammad Fayaz Rizki | 2607411057 | `MFR` |
-| 4 | Chaeza Ibnu Akbar | 2607411006 | `CIA` |
-| 5 | Abid Rahmat Maulana | 2607411058 | `ARM` |
-| 6 | Agung Yonisa Putra | 2607411086 | `AYP` |
+| 3 | Muhammad Fayaz Rizki | 2607411057 | `MF` |
+| 4 | Chaeza Ibnu Akbar | 2607411006 | `CI` |
+| 5 | Abid Rahmat Maulana | 2607411058 | `AR` |
+| 6 | Agung Yonisa Putra | 2607411086 | `AY` |
 
 ## ⚙️ Fitur Utama
 
@@ -61,10 +61,10 @@ Contoh:
 ```text
 RE : Menambahkan fitur keranjang pesanan
 DN : Membuat tampilan daftar menu
-MFR : Menambahkan rekap laporan keuangan
-CIA : Mengubah status ketersediaan menu
-ARM : Menambahkan autentikasi login admin
-AYP : Membuat cetak struk pembayaran
+MF : Menambahkan rekap laporan keuangan
+CI : Mengubah status ketersediaan menu
+AR : Menambahkan autentikasi login admin
+AY : Membuat cetak struk pembayaran
 ```
 
 ## 🔄 Alur Pengembangan
