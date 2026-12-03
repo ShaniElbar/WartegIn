@@ -1,5 +1,4 @@
 .vscode/*
-!.vscode/tasks.json
-!.vscode/extensions.json
-
 output/*
+main
+main.exe
