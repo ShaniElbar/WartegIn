@@ -3,9 +3,9 @@ project(WartegIn)
 
 set(CMAKE_CXX_STANDARD 14)
 
-include_directories(headerDirectory)
+include_directories(header)
 
 add_executable(WartegIn
-        headerDirectory/utils.h
+        header/utils.h
         utils/utils.cpp
         main.cpp)
