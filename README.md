@@ -24,3 +24,71 @@ Program pemesanan makanan mandiri dan pengelolaan operasional kasir warteg berba
    ```bash
    git clone https://github.com/ShaniElbar/WartegIn.git
    cd wartegin
+
+
+# Sistem Monitoring Nilai Mahasiswa
+
+Repository ini merupakan proyek kelompok mata kuliah Algoritma dan Pemrograman yang dikembangkan sebagai bentuk penerapan konsep algoritma, pemrograman, dan pengelolaan data mahasiswa.
+
+## 👥 Anggota Kelompok
+
+| No. | Nama Anggota | Inisial |
+|---|---|---|
+| 1 | Raditya Effendy | RE |
+| 2 | Dwiki Novaturahman | DN |
+| 3 | Muhmad Fayaz Riski | MFR |
+| 4 | Chaeza Ibnu Akbar | CIA |
+| 5 | Abit Rahmat Maulana | ARM |
+| 6 | Agung Yonisa Putra | AYP |
+
+## 📌 Deskripsi Proyek
+
+Sistem Monitoring Nilai Mahasiswa merupakan program yang digunakan untuk mengelola dan memantau nilai mahasiswa berdasarkan beberapa komponen penilaian.
+
+## ⚙️ Fitur Program
+
+- Pengelolaan data mahasiswa.
+- Input nilai mahasiswa.
+- Perhitungan nilai akhir.
+- Pengelompokan kelas.
+- Menampilkan hasil nilai mahasiswa.
+- Laporan hasil penilaian.
+
+## 🌿 Branch Repository
+
+Repository ini menggunakan dua branch utama:
+
+- `main` : Menyimpan versi program yang sudah stabil.
+- `develop` : Digunakan untuk proses pengembangan dan penggabungan kode dari seluruh anggota kelompok.
+
+## 📝 Format Commit
+
+Setiap anggota diwajibkan menggunakan format commit yang konsisten:
+
+`INISIAL : DESKRIPSI PERUBAHAN`
+
+Contoh:
+
+```text
+RE : Membuat menu utama
+DN : Menambahkan fitur input nilai
+MFR : Memperbaiki perhitungan nilai
+CIA : Membuat laporan nilai
+ARM : Memperbaiki validasi input
+AYP : Menambahkan dokumentasi
+```
+
+## 🔄 Alur Pengembangan
+
+1. Setiap anggota mengerjakan tugas sesuai pembagian.
+2. Setiap perubahan dicatat menggunakan commit.
+3. Perubahan digabungkan ke branch `develop`.
+4. Kode diperiksa dan diuji bersama.
+5. Jika program sudah stabil, perubahan digabungkan ke branch `main`.
+
+## 🎓 Mata Kuliah
+
+**Algoritma dan Pemrograman**
+
+Repository ini dibuat untuk memenuhi tugas proyek kelompok mata kuliah Algoritma dan Pemrograman.
+
