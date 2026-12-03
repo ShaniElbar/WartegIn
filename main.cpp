@@ -1,4 +1,6 @@
 #include <iostream>
+#include <string>
+#include <cstdlib> // Wajib untuk system("cls") dan system("pause")
 using namespace std;
 
 const string USERNAME_ADMIN = "admin";
@@ -16,8 +18,7 @@ struct Keranjang {
     int harga_menu;
 };
 
-
-Menu listMenu[100] = {
+Menu listMenu[] = {
     {"Nasi Putih", 50, 4000},
     {"Ayam Goreng", 15, 10000},
     {"Ayam Bakar", 12, 11000},
@@ -28,87 +29,18 @@ Menu listMenu[100] = {
     {"Orek Tempe", 30, 3000},
     {"Sayur Asem", 20, 4000},
     {"Sayur Sop", 20, 4000},
-    {"Perkedel Kentang", 25, 2500},
     {"Usus Goreng", 20, 3000},
     {"Kerupuk Putih", 40, 2000},
-    {"Es Teh Manis", 35, 3500},
-    {"Es Jeruk", 25, 5000}
+    {"Es Teh Manis", 35, 3500}
 };
 
- int jumlahmenu = sizeof(listMenu) / sizeof(listMenu[0]);
+int jumlahmenu = sizeof(listMenu) / sizeof(listMenu[0]);
 
-Keranjang listKeranjang[] = {};
+Keranjang listKeranjang[100]; // Diberi kapasitas 100 agar tidak error compile
 
-//fungsi tampilan awal program
-void menuawal() {
-    int pilihan;
-
-    do {
-        cout << "\n========================================\n";
-        cout << "             WARTEG IN\n";
-        cout << "        SISTEM PEMESANAN MAKANAN\n";
-        cout << "========================================\n";
-        cout << "  1. Customer (Pemesanan)\n";
-        cout << "  2. Admin\n";
-        cout << "  3. Keluar\n";
-        cout << "----------------------------------------\n";
-        cout << "  Pilih menu: ";
-        cin >> pilihan;
-
-        switch (pilihan) {
-            case 1:
-                menuutama();
-                break;
-
-            case 2:
-                // yang tugas admin tolong fungsinya
-
-                break;
-
-            case 3:
-                cout << "\nTerima kasih telah menggunakan Warteg In.\n";
-                break;
-        }
-
-        if (pilihan != 1 && pilihan != 2 && pilihan != 3) {
-            cout << "\nPilihan tidak valid! Silakan pilih 1, 2, atau 3.\n";
-        }
-
-    } while (pilihan != 3);
-}
-
-// ------------- Khusus Kode customer --------------- //
-//menu awal cstomer
-void menuutama() {
-    int pilihan;
-
-    do {
-        cout << "\n========================================\n";
-        cout << "             MENU CUSTOMER\n";
-        cout << "========================================\n";
-        cout << "  1. Lihat Menu dan Mulai Pemesanan\n";
-        cout << "  2. Kembali ke Menu Awal\n";
-        cout << "----------------------------------------\n";
-        cout << "  Pilih menu: ";
-        cin >> pilihan;
-
-        if (pilihan == 1) {
-            tampilkanmenu()
-        }
-        else if (pilihan == 2) {
-            // kembali ke fungsi menuawal setelah menuutama selesai
-            cout << "\nKembali ke menu awal.\n";
-        }
-        else {
-            cout << "\nPilihan tidak valid!\n";
-        }
-
-    } while (pilihan != 2);
-}
-
-//tampilan menu wartegin
+// fungsi tampilan awal program
 void tampilkanmenu() {
-    int jumlahmenu = sizeof(listMenu) / sizeof(listMenu[0]);
+    system("cls"); // Bersihkan layar sebelum tampilkan menu
 
     cout << "\n";
     cout << "================================================\n";
@@ -128,40 +60,98 @@ void tampilkanmenu() {
         else {
             cout << "Habis" << endl;
         }
-
     }
     cout << "================================================\n";
 }
 
+// ------------- Khusus Kode customer --------------- //
+void menuutama() {
+    int pilihan;
 
+    do {
+        system("cls"); // Bersihkan layar setiap tampilkan Menu Customer
+        cout << "\n========================================\n";
+        cout << "             MENU CUSTOMER\n";
+        cout << "========================================\n";
+        cout << "  1. Lihat Menu dan Mulai Pemesanan\n";
+        cout << "  2. Kembali ke Menu Awal\n";
+        cout << "----------------------------------------\n";
+        cout << "  Pilih menu: ";
+        cin >> pilihan;
 
+        if (pilihan == 1) {
+            tampilkanmenu();
+            system("pause"); // Tahan layar agar daftar menu terbaca sebelum cls lagi
+        }
+        else if (pilihan == 2) {
+            cout << "\nKembali ke menu awal.\n";
+        }
+        else {
+            cout << "\nPilihan tidak valid!\n";
+            system("pause");
+        }
 
+    } while (pilihan != 2);
+}
+
+// tampilan menu wartegin
+void menuawal() {
+    int pilihan;
+
+    do {
+        system("cls"); // Bersihkan layar setiap tampilkan Menu Awal
+        cout << "\n========================================\n";
+        cout << "             WARTEG IN\n";
+        cout << "        SISTEM PEMESANAN MAKANAN\n";
+        cout << "========================================\n";
+        cout << "  1. Customer (Pemesanan)\n";
+        cout << "  2. Admin\n";
+        cout << "  3. Keluar\n";
+        cout << "----------------------------------------\n";
+        cout << "  Pilih menu: ";
+        cin >> pilihan;
+
+        switch (pilihan) {
+            case 1:
+                menuutama();
+                break;
+
+            case 2:
+                // yang tugas admin tolong fungsinya
+                break;
+
+            case 3:
+                system("cls");
+                cout << "\nTerima kasih telah menggunakan Warteg In.\n";
+                break;
+
+            default:
+                cout << "\nPilihan tidak valid! Silakan pilih 1, 2, atau 3.\n";
+                system("pause");
+                break;
+        }
+
+    } while (pilihan != 3);
+}
 // ------------- Akhir Khusus Kode Pelangan -------------- //
 
 // JANGAN DI ISI DISINI!
 
 // ----------------- Khusus Kode Admin -------------------- //
-
 bool login(string username, string password) {
-    if (username != USERNAME_ADMIN && password != PASSWORD_ADMIN) return false;
-
-    return true;
+    return (username == USERNAME_ADMIN && password == PASSWORD_ADMIN);
 }
 
 void ubahMenu(int id_menu) {
     // input untuk nama menu, stok terbaru dan harga
 }
-
-
-
-
 // ----------------- Akhir Khusus Kode Admin ----------------- //
 
 void tampilkanMenuUtama() {
     
 }
 
-
 int main() {
-    return 1;
+    menuawal();
+    return 0;
 }
