@@ -45,14 +45,21 @@ Repository ini merupakan proyek kelompok mata kuliah Algoritma dan Pemrograman y
 
 Sistem Monitoring Nilai Mahasiswa merupakan program yang digunakan untuk mengelola dan memantau nilai mahasiswa berdasarkan beberapa komponen penilaian.
 
-## ⚙️ Fitur Program
+## ⚙️ Fitur Utama
 
-- Pengelolaan data mahasiswa.
-- Input nilai mahasiswa.
-- Perhitungan nilai akhir.
-- Pengelompokan kelas.
-- Menampilkan hasil nilai mahasiswa.
-- Laporan hasil penilaian.
+### 1. Pelanggan (Customer)
+* **Daftar Menu & Harga:** Menampilkan daftar makanan/minuman beserta harga dan menyaring menu yang berstatus *Habis*.
+* **Keranjang Pesanan:** Memilih menu, menentukan jumlah porsi, dan menghitung subtotal serta total pembayaran secara otomatis.
+* **Jenis Layanan:** Opsi penyajian **Makan di tempat** atau **Dibawa pulang**.
+* **Metode Pembayaran:** Mendukung pembayaran **Cash** (menunggu konfirmasi kasir) dan simulasi **QRIS** (otomatis lunas).
+* **Nomor Antrean & Struk:** Membuat nomor pesanan otomatis dan mencetak bukti transaksi.
+
+### 2. Admin (Pemilik / Kasir)
+* **Autentikasi Login:** Akses khusus admin menggunakan username dan password.
+* **Pengelolaan Menu:** Menambah dan menghapus daftar menu makanan/minuman beserta harganya.
+* **Pengelolaan Ketersediaan:** Mengubah status stok menu menjadi **Siap** atau **Habis**.
+* **Konfirmasi Pembayaran:** Memperbarui status pembayaran pesanan pelanggan berdasarkan nomor antrean.
+* **Laporan Keuangan:** Mencatat pemasukan, pengeluaran, dan menampilkan rekap total keuangan.
 
 ## 🌿 Branch Repository
 
