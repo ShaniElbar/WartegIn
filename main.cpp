@@ -39,6 +39,7 @@ void ubahMenuPage();
 void tampilkanMenuUtama();
 void adminMenuPage();
 void tambahMenuPage();
+void hapusMenuPage();
 
 
 /////////////////////////////
@@ -512,8 +513,9 @@ void adminMenuPage(){
         cout << "  1. Lihat Menu \n";
         cout << "  2. Ubah Menu\n";
         cout << "  3. Tambah Menu\n";
-        cout << "  4. Laporan Penjualan Hari Ini\n";
-        cout << "  5. Keluar\n";
+        cout << "  4. Hapus Menu\n";
+        cout << "  5. Laporan Penjualan Hari Ini\n";
+        cout << "  6. Keluar\n";
         garis('=', 60); //------------------------------------
         cout << "  Pilih menu: ";
         cin >> pilihan;
@@ -534,6 +536,7 @@ void adminMenuPage(){
                 break;
 
             case 4:
+                hapusMenuPage();
                 break;
 
             case 5:
@@ -719,7 +722,42 @@ void tambahMenuPage() {
         }
     }
 }
+// ----------------- Hapus menu admin ----------------- //
+void hapusMenuPage() {
+    int pilihan;
+    char konfirmasi;
 
+    tampilkanmenu();
+
+    cout << "\nPilih nomor menu yang ingin dihapus: ";
+    cin >> pilihan;
+    bersihkanEnterBuffer();
+
+    if (pilihan < 1 || pilihan > jumlah_menu) {
+        cout << "\nNomor menu tidak valid!\n";
+        pauseFunc();
+        return;
+    }
+
+    cout << "\nHapus menu "
+         << listMenu[pilihan - 1].nama_menu << "? (Y/N): ";
+    cin >> konfirmasi;
+    bersihkanEnterBuffer();
+
+    if (konfirmasi == 'Y' || konfirmasi == 'y') {
+        for (int i = pilihan - 1; i < jumlah_menu - 1; i++) {
+            listMenu[i] = listMenu[i + 1];
+        }
+
+        jumlah_menu--;
+
+        cout << "\nMenu berhasil dihapus!\n";
+    } else {
+        cout << "\nPenghapusan dibatalkan.\n";
+    }
+
+    pauseFunc();
+}
 
 // ----------------- Akhir Khusus Kode Admin ----------------- //
 
