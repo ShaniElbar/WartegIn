@@ -540,6 +540,9 @@ void adminMenuPage(){
                 break;
 
             case 5:
+                break;
+
+            case 6:
                 clearScreen();
                 cout << "\nBerhasil keluar dari dashboard admin.\n";
                 break;
@@ -550,7 +553,7 @@ void adminMenuPage(){
                 break;
         }
 
-    } while (pilihan != 5);
+    } while (pilihan != 6);
 }
 
 void ubahMenuPage() {
