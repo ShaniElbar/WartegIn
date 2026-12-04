@@ -72,7 +72,6 @@ int urutanAntrean = 0;
 
 void rincian(Transaksi trx, int jumlahItem, int total, Keranjang listKeranjang[]);
 
-Menu listMenu[] = {
 Menu listMenu[MAX_MENU] = {
     {"Nasi Putih", 50, 4000},
     {"Ayam Goreng", 15, 10000},
@@ -510,10 +509,11 @@ void adminMenuPage(){
         cout << "             WARTEG IN\n";
         cout << "        Dashboard Admin\n";
         garis('=', 60); //====================================
-        cout << "  1. Ubah Menu\n";
-        cout << "  2. Tambah Menu\n";
-        cout << "  3. Laporan Penjualan Hari Ini\n";
-        cout << "  4. Keluar\n";
+        cout << "  1. Lihat Menu \n";
+        cout << "  2. Ubah Menu\n";
+        cout << "  3. Tambah Menu\n";
+        cout << "  4. Laporan Penjualan Hari Ini\n";
+        cout << "  5. Keluar\n";
         garis('=', 60); //------------------------------------
         cout << "  Pilih menu: ";
         cin >> pilihan;
@@ -521,17 +521,22 @@ void adminMenuPage(){
 
         switch (pilihan) {
             case 1:
-            ubahMenuPage();
+                tampilkanmenu();
+                pauseFunc();
                 break;
 
             case 2:
-            tambahMenuPage();
+                ubahMenuPage();
                 break;
 
             case 3:
+                tambahMenuPage();
                 break;
 
             case 4:
+                break;
+
+            case 5:
                 clearScreen();
                 cout << "\nBerhasil keluar dari dashboard admin.\n";
                 break;
@@ -542,7 +547,7 @@ void adminMenuPage(){
                 break;
         }
 
-    } while (pilihan != 4);
+    } while (pilihan != 5);
 }
 
 void ubahMenuPage() {
