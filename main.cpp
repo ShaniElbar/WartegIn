@@ -67,20 +67,6 @@ struct Transaksi
 // vector<Transaksi> daftarTransaksiAdmin;
 int urutanAntrean = 0;
 
-struct Menu
-{
-    string nama_menu;
-    int stok;
-    int harga;
-};
-
-struct Keranjang
-{
-    string nama_menu;
-    int porsi;
-    int harga_menu;
-};
-
 void rincian(Transaksi trx, int jumlahItem, int total, Keranjang listKeranjang[]);
 
 Menu listMenu[] = {
@@ -278,7 +264,7 @@ void kurangiStok(int jumlahItem)
 {
     for (int i = 0; i < jumlahItem; i++)
     {
-        for (int j = 0; j < jumlahmenu; j++)
+        for (int j = 0; j < jumlah_menu; j++)
         {
 
         }
