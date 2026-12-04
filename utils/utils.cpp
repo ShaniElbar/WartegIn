@@ -3,6 +3,8 @@
 #include <cstdlib>
 #include <string>
 #include <limits>
+#include <thread>
+#include <chrono>
 
 
 // # itu namanya preprocessor directive
@@ -102,3 +104,17 @@ void bersihkanEnterBuffer(){
     }
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
 }
+
+
+
+void loadingSpinner(int durasiDetik) {
+    char simbol[] = {'|', '/', '-', '\\'};
+    int totalIterasi = durasiDetik * 10;
+
+    cout << "Memproses data ";
+    for (int i = 0; i < totalIterasi; ++i) {
+        cout << "\b" << simbol[i % 4] << flush;
+        this_thread::sleep_for(chrono::milliseconds(100));
+    }
+}
+

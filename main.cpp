@@ -34,6 +34,7 @@ bool ubahMenu(int id_menu, Menu data_baru);
 void ubahMenuPage();
 void tampilkanMenuUtama();
 void adminMenuPage();
+void tambahMenuPage();
 
 
 /////////////////////////////
@@ -41,9 +42,9 @@ void adminMenuPage();
 
 const string USERNAME_ADMIN = "admin";
 const string PASSWORD_ADMIN = "password123";
+const int MAX_MENU = 100;
 
-
-Menu listMenu[] = {
+Menu listMenu[MAX_MENU] = {
     {"Nasi Putih", 50, 4000},
     {"Ayam Goreng", 15, 10000},
     {"Ayam Bakar", 12, 11000},
@@ -59,7 +60,7 @@ Menu listMenu[] = {
     {"Es Teh Manis", 35, 3500}
 };
 
-int jumlah_menu = sizeof(listMenu) / sizeof(listMenu[0]);
+int jumlah_menu = 13;
 
 Keranjang listKeranjang[100]; // Diberi kapasitas 100 agar tidak error compile
 
@@ -311,8 +312,9 @@ void adminMenuPage(){
         cout << "        Dashboard Admin\n";
         garis('=', 60); //====================================
         cout << "  1. Ubah Menu\n";
-        cout << "  2. Laporan Penjualan Hari Ini\n";
-        cout << "  3. Keluar\n";
+        cout << "  2. Tambah Menu\n";
+        cout << "  3. Laporan Penjualan Hari Ini\n";
+        cout << "  4. Keluar\n";
         garis('=', 60); //------------------------------------
         cout << "  Pilih menu: ";
         cin >> pilihan;
@@ -324,9 +326,13 @@ void adminMenuPage(){
                 break;
 
             case 2:
+            tambahMenuPage();
                 break;
 
             case 3:
+                break;
+
+            case 4:
                 clearScreen();
                 cout << "\nBerhasil keluar dari dashboard admin.\n";
                 break;
@@ -337,7 +343,7 @@ void adminMenuPage(){
                 break;
         }
 
-    } while (pilihan != 3);
+    } while (pilihan != 4);
 }
 
 void ubahMenuPage() {
@@ -409,6 +415,107 @@ bool ubahMenu(int id_menu, Menu data_baru) {
 
     return false;
 }
+
+void tambahMenuPage() {
+    char mauLagi;
+
+    while (true) {
+        clearScreen();
+        garis('=', 60);
+        cout << "                       TAMBAH MENU\n";
+        garis('=', 60);
+
+     
+        if (jumlah_menu >= MAX_MENU) {
+            cout << "Kapasitas menu sudah penuh (Maksimal " << MAX_MENU << " menu)!\n";
+            pauseFunc();
+            break;
+        }
+
+        Menu menuBaru;
+        string input;
+
+   
+        cout << "Masukkan Nama Menu : ";
+        getline(cin, menuBaru.nama_menu);
+
+        if (menuBaru.nama_menu.empty()) {
+            cout << "\nNama menu tidak boleh kosong! Silakan ulangi.\n";
+            pauseFunc();
+            continue;
+        }
+
+   
+        bool sudahAda = false;
+        for (int i = 0; i < jumlah_menu; i++) {
+            if (listMenu[i].nama_menu == menuBaru.nama_menu) {
+                sudahAda = true;
+                break;
+            }
+        }
+        if (sudahAda) {
+            cout << "\nMenu '" << menuBaru.nama_menu << "' sudah ada di daftar!\n";
+            pauseFunc();
+            continue;
+        }
+
+     
+        cout << "Masukkan Harga     : Rp";
+        getline(cin, input);
+        try {
+            menuBaru.harga = stoi(input);
+        } catch (...) {
+            cout << "\nInput harga harus berupa angka! Silakan ulangi.\n";
+            pauseFunc();
+            continue;
+        }
+
+   
+        cout << "Masukkan Stok      : ";
+        getline(cin, input);
+        try {
+            menuBaru.stok = stoi(input);
+        } catch (...) {
+            cout << "\nInput stok harus berupa angka! Silakan ulangi.\n";
+            pauseFunc();
+            continue;
+        }
+
+       
+        if (menuBaru.harga <= 0 || menuBaru.stok < 0) {
+            cout << "\nHarga harus lebih dari 0 dan stok tidak boleh minus!\n";
+            pauseFunc();
+            continue;
+        }
+
+     
+        listMenu[jumlah_menu] = menuBaru;
+        jumlah_menu++;
+
+        clearScreen();
+        loadingSpinner(3);
+        clearScreen();
+
+        tampilkanmenu();
+        cout << "\nMenu '" << menuBaru.nama_menu << "' berhasil ditambahkan!\n";
+
+        while (true) {
+            cout << "Ingin tambah kembali? (Y/N): ";
+            cin >> mauLagi;
+            bersihkanEnterBuffer();
+
+            if (mauLagi == 'y' || mauLagi == 'Y' || mauLagi == 'n' || mauLagi == 'N') {
+                break; 
+            }
+            cout << "Pilihan tidak valid! Ketik Y untuk ya atau N untuk keluar.\n";
+        }
+
+        if (mauLagi == 'n' || mauLagi == 'N') {
+            break; 
+        }
+    }
+}
+
 
 // ----------------- Akhir Khusus Kode Admin ----------------- //
 

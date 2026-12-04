@@ -10,3 +10,5 @@ void garis(char karakter, int panjang);
 std::string inputPassword();
 
 void bersihkanEnterBuffer();
+
+void loadingSpinner(int durasiDetik);
