@@ -12,6 +12,7 @@ using namespace std;
 // Deklarasi fungsi di awal baris
 void tampilkanmenu();
 void menuUtama();
+void prosesPesan();
 void menuawal();
 void pilihLayanan();
 void rincian(int pilihan);
@@ -204,11 +205,8 @@ void menuUtama()
         cin >> pilihan;
         bersihkanEnterBuffer();
 
-        if (pilihan == 1)
-        {
-            pilihLayanan(); // Memilih Dine In / Take Away dulu sebelum lihat menu
-            tampilkanmenu();
-            pauseFunc();
+        if (pilihan == 1) {
+            prosesPesan();
         }
         else if (pilihan == 2)
         {
@@ -222,10 +220,104 @@ void menuUtama()
 
     } while (pilihan != 2);
 }
+void prosesPesan() {
+    int pilihanMenu, porsi;
+    int jumlahItem = 0;
+    int totalHarga = 0;
+    char tambah = 'Y';
 
-// Tampilan menu awal Wartegin
-void menuawal()
-{
+    do {
+        tampilkanmenu();
+
+        cout << "\nPilih nomor menu: ";
+        cin >> pilihanMenu;
+        bersihkanEnterBuffer();
+
+        // Validasi nomor menu
+        if (pilihanMenu < 1 || pilihanMenu > jumlahmenu) {
+            cout << "Nomor menu tidak valid!\n";
+            pauseFunc();
+            continue;
+        }
+
+        // Cek stok
+        if (listMenu[pilihanMenu - 1].stok <= 0) {
+            cout << "Menu sedang habis!\n";
+            pauseFunc();
+            continue;
+        }
+
+        cout << "Masukkan jumlah porsi: ";
+        cin >> porsi;
+        bersihkanEnterBuffer();
+
+        // Validasi porsi
+        if (porsi < 1) {
+            cout << "Jumlah porsi minimal 1!\n";
+            pauseFunc();
+            continue;
+        }
+
+        if (porsi > listMenu[pilihanMenu - 1].stok) {
+            cout << "Stok tidak mencukupi!\n";
+            pauseFunc();
+            continue;
+        }
+
+        // Simpan pesanan
+        listKeranjang[jumlahItem].nama_menu =
+            listMenu[pilihanMenu - 1].nama_menu;
+
+        listKeranjang[jumlahItem].porsi = porsi;
+
+        listKeranjang[jumlahItem].harga_menu =
+            listMenu[pilihanMenu - 1].harga;
+
+        int subtotal = porsi * listMenu[pilihanMenu - 1].harga;
+        totalHarga += subtotal;
+        jumlahItem++;
+
+        cout << "\nPesanan berhasil ditambahkan!\n";
+        cout << "Subtotal: Rp" << subtotal << endl;
+
+        cout << "\nTambah menu lain? (Y/N): ";
+        cin >> tambah;
+        bersihkanEnterBuffer();
+
+    } while (tambah == 'Y' || tambah == 'y');
+
+    // Cek keranjang kosong
+    if (jumlahItem == 0) {
+        cout << "Keranjang kosong!\n";
+        pauseFunc();
+        return;
+    }
+
+    // Ringkasan pesanan
+    clearScreen();
+
+    garis('=', 52);
+    cout << "             RINGKASAN PESANAN\n";
+    garis('=', 52);
+
+    for (int i = 0; i < jumlahItem; i++) {
+        int subtotal = listKeranjang[i].porsi *
+                       listKeranjang[i].harga_menu;
+
+        cout << i + 1 << ". "
+             << listKeranjang[i].nama_menu
+             << " x" << listKeranjang[i].porsi
+             << " = Rp" << subtotal << endl;
+    }
+
+    garis('-', 52);
+    cout << "TOTAL BAYAR: Rp" << totalHarga << endl;
+    garis('=', 52);
+
+    pauseFunc();
+}
+// tampilan menu wartegin
+void menuawal() {
     int pilihan;
 
     do
