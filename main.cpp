@@ -1,9 +1,11 @@
-//dr lib C++ langsung
+// dr lib C++ langsung
 #include <iostream>
+#include <vector>
 #include <string>
+#include <iomanip>
 #include <cstdlib> // Wajib untuk system("clear") dan system("pause")
 
-//Dr lib buatan sendiri 
+// Dr lib buatan sendiri 
 #include "header/utils.h"
 
 using namespace std;
@@ -25,9 +27,11 @@ struct Keranjang {
 /// deklarasi fungsi di awal baris biar dikenali ges jadi kalau fungsinya mau di letakin dimanapun 
 //mau itu di antartika atau depok biar gak error fungsi tidak di kenali gitu 
 void tampilkanmenu();
+void detailPesanan(int jumlahItem, int totalHarga, int pilihan);
 void menuUtama();
 void prosesPesan();
 void menuawal();
+int pilihLayanan();
 void adminLoginPage();
 bool loginValidasi(string username, string password);
 bool ubahMenu(int id_menu, Menu data_baru);
@@ -39,11 +43,36 @@ void tambahMenuPage();
 
 /////////////////////////////
 
-
 const string USERNAME_ADMIN = "admin";
 const string PASSWORD_ADMIN = "password123";
 const int MAX_MENU = 100;
 
+struct ItemPesanan  
+{
+    int idMenu;
+    string namaMenu;
+    int hargaSatuan;
+    int porsi;
+    int subtotal;
+};
+
+struct Transaksi
+{
+    string no_antrean;
+    string jenisLayanan;
+    string jumlahItem;
+    string totalHarga;
+    string totalBayar;
+    string metodeBayar;
+    string statusBayar;
+};
+
+// vector<Transaksi> daftarTransaksiAdmin;
+int urutanAntrean = 0;
+
+void rincian(Transaksi trx, int jumlahItem, int total, Keranjang listKeranjang[]);
+
+Menu listMenu[] = {
 Menu listMenu[MAX_MENU] = {
     {"Nasi Putih", 50, 4000},
     {"Ayam Goreng", 15, 10000},
@@ -64,11 +93,11 @@ int jumlah_menu = 13;
 
 Keranjang listKeranjang[100]; // Diberi kapasitas 100 agar tidak error compile
 
-// fungsi tampilan awal program
-void tampilkanmenu() {
-    clearScreen();
+// Fungsi tampilan daftar menu
+void tampilkanmenu()
+{
+    clearScreen(); // Menggunakan clearScreen() agar konsisten dengan utils.h
 
-    // cout << "\n";
     garis('=', 53);
     cout << "                DAFTAR MENU WARTEGIN\n";
     garis('=', 53);
@@ -80,29 +109,187 @@ void tampilkanmenu() {
              << listMenu[i].nama_menu << "\t\t"
              << "Rp" << listMenu[i].harga << "\t\t";
 
-        if (listMenu[i].stok > 0) {
+        if (listMenu[i].stok > 0)
+        {
             cout << listMenu[i].stok << endl;
         }
-        else {
+        else
+        {
             cout << "Habis" << endl;
         }
     }
-    garis('=', 52);
+    garis('=', 53);
 }
 
-// ------------- Khusus Kode customer --------------- //
-void menuUtama() {
+// ------------- Khusus Kode Customer --------------- //
+
+// Fitur no 3 
+/////////// fucking bitch ass up
+
+string NoAntrean(int urutan)
+{
+    if (urutan < 10)
+    {
+        return "A-00" + to_string(urutan);
+    }else if(urutan < 100)
+    {
+        return "A-0" + to_string(urutan);
+    }else
+    {
+        return "A-" + to_string(urutan);
+    }
+}
+
+void prosesBayar(
+    vector<ItemPesanan> keranjang,
+    int totalBayar,
+    const string& jenisLayanan,
+    vector<Transaksi>& daftarTransaksiAdmin,
+    int& counterAntrean
+)
+{
+ Transaksi trx;
+
+}
+
+void rincian(Transaksi trx, int jumlahItem, int total, Keranjang listKeranjang[])
+{
+    clearScreen();
+    garis('=', 40);
+    cout << "           RINCIAN PESANAN\n";
+    garis('=', 40);
+    cout << "No Antrean: " << trx.no_antrean << '\n';
+    cout << "Layanan: " << trx.jenisLayanan << '\n';
+    cout << "Metode Bayar: " << trx.metodeBayar << '\n';
+    cout << "Status: " << trx.statusBayar << '\n';
+    garis('-', 40);
+    
+    for (int i = 0; i < jumlahItem; i++)
+    {
+        cout << left << setw(4) << to_string(i + 1) + "." << setw(20) << listKeranjang[i].nama_menu << right << setw(10) << listKeranjang[i].harga_menu << setw(8) << listKeranjang[i].porsi << endl;
+    }
+
+    garis('-', 40);
+
+
+    cout << "Jumlah: " << trx.jumlahItem << '\n';
+    cout << "Total Bayar : " << total << '\n';
+    
+    pauseFunc();
+}
+
+int pilihLayanan()
+{
+    int pilihan;
+    do
+    {
+        clearScreen();
+        garis('=', 40);
+        cout << "             PILIH LAYANAN\n";
+        garis('=', 40);
+        cout << "  1. Dine In (Makan di Tempat)\n";
+        cout << "  2. Take Away (Bungkus)\n";
+        garis('-', 40);
+        cout << "  Pilih (1/2): ";
+        cin >> pilihan;
+        bersihkanEnterBuffer();
+
+        if (pilihan == 1 )
+        {
+            cout << "\nLayanan dipilih: Makan Di Tempat (Dine In)\n";
+            pauseFunc();
+        }else if (pilihan == 2)
+        {
+            cout << "\nLayanan dipilih: Dibawa Pulang (Take Away)\n";
+            pauseFunc();
+        }
+        else
+        {
+            cout << "\nPilihan Tidak Valid! Masukkan 1 atau 2.\n";
+            pauseFunc();
+        }
+    } while (pilihan < 1 || pilihan > 2); // Mengulang hanya jika input salah
+
+    return pilihan;
+}
+
+void detailPesanan(int jumlahItem, int totalHarga, int pilihan)
+{
+
+    int metode;
+    Transaksi trx;
+    urutanAntrean++;
+    trx.no_antrean = NoAntrean(urutanAntrean);
+    trx.jenisLayanan = pilihan == 1 ? "Dine In" : "Take Away";
+    trx.jumlahItem = to_string(jumlahItem);
+    trx.totalHarga = to_string(totalHarga);
+    trx.totalBayar = to_string(totalHarga);
+
+    do
+    {   
+        clearScreen();
+        garis('=', 50);
+        cout <<"            Menu Pembayaran\n";
+        garis('=', 50);
+        cout << "1. QRIS\n";
+        cout << "2. Tunai\n";
+        cout << "3. Batal\n";
+        cout << "Pilih Metode :";
+        cin >> metode;
+        bersihkanEnterBuffer();
+
+        if (metode == 1)
+        {
+            trx.metodeBayar = "QRIS";
+            trx.statusBayar = "Lunas";
+        }else if (metode == 2)
+        {
+            trx.metodeBayar = "Tunai";
+            trx.statusBayar = "Menunggu Konfirmasi";
+        }else if(metode == 3)
+        {
+            urutanAntrean--;
+            cout << "Pesanan Dibatalkan";
+            return;
+        }else {
+            cout << "Pilihan TIdak Valid! Masukan 1, 2 Atau 3 \n";
+        }
+
+    } while (metode == 3);
+
+    vector<Transaksi> daftarTransaksiAdmin;
+    rincian(trx, jumlahItem, totalHarga, listKeranjang);
+
+}
+
+//fuckinnn hellll kurangi stokkk
+
+void kurangiStok(int jumlahItem)
+{
+    for (int i = 0; i < jumlahItem; i++)
+    {
+        for (int j = 0; j < jumlah_menu; j++)
+        {
+
+        }
+    }
+}
+//fuckinnn hellll kurangi stokkk
+/////////// fucking bitch ass up
+
+void menuUtama()
+{
     int pilihan;
 
-    do {
-        clearScreen();
-         // Bersihkan layar setiap tampilkan Menu Customer
-        garis('=', 60); //====================================
-        cout << "             MENU CUSTOMER\n";
-        garis('=', 60); //====================================
+    do
+    {
+        clearScreen(); // Bersihkan layar setiap tampilkan Menu Customer
+        garis('=', 60);
+        cout << "                       MENU CUSTOMER\n";
+        garis('=', 60);
         cout << "  1. Lihat Menu dan Mulai Pemesanan\n";
         cout << "  2. Kembali ke Menu Awal\n";
-        garis('-', 60);  //------------------------------------
+        garis('-', 60);
         cout << "  Pilih menu: ";
         cin >> pilihan;
         bersihkanEnterBuffer();
@@ -110,11 +297,12 @@ void menuUtama() {
         if (pilihan == 1) {
             prosesPesan();
         }
-        else if (pilihan == 2) {
+        else if (pilihan == 2)
+        {
             cout << "\nKembali ke menu awal.\n";
         }
-        else {
-            clearScreen();
+        else
+        {
             cout << "\nPilihan tidak valid!\n";
             pauseFunc();
         }
@@ -215,8 +403,10 @@ void prosesPesan() {
     garis('-', 52);
     cout << "TOTAL BAYAR: Rp" << totalHarga << endl;
     garis('=', 52);
-
+    
+    
     pauseFunc();
+    detailPesanan(jumlahItem, totalHarga, pilihLayanan());
 }
 // tampilan menu wartegin
 void menuawal() {
@@ -232,12 +422,13 @@ void menuawal() {
         cout << "  1. Customer (Pemesanan)\n";
         cout << "  2. Admin\n";
         cout << "  3. Keluar\n";
-        garis('=', 60); //------------------------------------
+        garis('=', 60);
         cout << "  Pilih menu: ";
         cin >> pilihan;
         bersihkanEnterBuffer();
 
-        switch (pilihan) {
+        switch (pilihan)
+        {
             case 1:
                 menuUtama();
                 break;
@@ -259,34 +450,43 @@ void menuawal() {
 
     } while (pilihan != 3);
 }
-// ------------- Akhir Khusus Kode Pelangan -------------- //
+
+// ------------- Akhir Khusus Kode Pelanggan -------------- //
 
 // JANGAN DI ISI DISINI!
 
 // ----------------- Khusus Kode Admin -------------------- //
-void adminLoginPage(){
-
+void adminLoginPage()
+{
     string username;
     string password;
     const int MAXPERCOBAAN = 5;
     int i = 1;
 
-    while(i <= MAXPERCOBAAN){
+    while (i <= MAXPERCOBAAN)
+    {
         clearScreen();
         garis('=', 52);
-        cout << "\tAdmin Page Login" << endl;
+        cout << "\t\tAdmin Page Login" << endl;
         garis('=', 52);
-        cout << "Masukan Username : "; cin >> username; bersihkanEnterBuffer();
-        cout << "Masukan Password : "; password = inputPassword(); cout << "\n";
-    
+        cout << "Masukan Username : ";
+        cin >> username;
+        bersihkanEnterBuffer();
+        cout << "Masukan Password : ";
+        password = inputPassword();
+        cout << "\n";
+
         bool apakahBenarCredentialnya = loginValidasi(username, password);
 
-        if(apakahBenarCredentialnya){
+        if (apakahBenarCredentialnya)
+        {
             adminMenuPage();
             break;
-        } else{
-            cout << "Username Atau password Salah" << endl;
-            cout << "percobaan tersisa " << MAXPERCOBAAN - i << endl;
+        }
+        else
+        {
+            cout << "Username atau password salah!" << endl;
+            cout << "Percobaan tersisa: " << MAXPERCOBAAN - i << endl;
             pauseFunc();
             i++;
         }
@@ -295,9 +495,8 @@ void adminLoginPage(){
 
 }
 
-
-bool loginValidasi(string username, string password) {
-
+bool loginValidasi(string username, string password)
+{
     return (username == USERNAME_ADMIN && password == PASSWORD_ADMIN);
 }
 
@@ -519,13 +718,12 @@ void tambahMenuPage() {
 
 // ----------------- Akhir Khusus Kode Admin ----------------- //
 
-void tampilkanMenuUtama() {
-    
+void tampilkanMenuUtama()
+{
 }
 
-int main() {
+int main()
+{
     menuawal();
     return 0;
 }
-
-
