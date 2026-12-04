@@ -2,6 +2,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <iomanip>
 #include <cstdlib> // Wajib untuk system("clear") dan system("pause")
 
 // Dr lib buatan sendiri 
@@ -11,11 +12,11 @@ using namespace std;
 
 // Deklarasi fungsi di awal baris
 void tampilkanmenu();
+void detailPesanan(int jumlahItem, int totalHarga, int pilihan);
 void menuUtama();
 void prosesPesan();
 void menuawal();
-void pilihLayanan();
-void rincian(int pilihan);
+int pilihLayanan();
 void adminLoginPage();
 bool loginValidasi(string username, string password);
 void ubahMenu(int id_menu);
@@ -39,9 +40,15 @@ struct ItemPesanan
 struct Transaksi
 {
     string no_antrean;
+    string jenisLayanan;
+    string jumlahItem;
+    string totalHarga;
+    string totalBayar;
+    string metodeBayar;
+    string statusBayar;
 };
 
-vector<Transaksi> daftarTransaksiAdmin;
+// vector<Transaksi> daftarTransaksiAdmin;
 int urutanAntrean = 0;
 
 struct Menu
@@ -57,6 +64,8 @@ struct Keranjang
     int porsi;
     int harga_menu;
 };
+
+void rincian(Transaksi trx, int jumlahItem, int total, Keranjang listKeranjang[]);
 
 Menu listMenu[] = {
     {"Nasi Putih", 50, 4000},
@@ -138,21 +147,33 @@ void prosesBayar(
 
 }
 
-void rincian(int pilihan)
+void rincian(Transaksi trx, int jumlahItem, int total, Keranjang listKeranjang[])
 {
+    clearScreen();
+    garis('=', 40);
+    cout << "           RINCIAN PESANAN\n";
+    garis('=', 40);
+    cout << "No Antrean: " << trx.no_antrean << '\n';
+    cout << "Layanan: " << trx.jenisLayanan << '\n';
+    cout << "Metode Bayar: " << trx.metodeBayar << '\n';
+    cout << "Status: " << trx.statusBayar << '\n';
     garis('-', 40);
-    if (pilihan == 1)
+    
+    for (int i = 0; i < jumlahItem; i++)
     {
-        cout << "Layanan dipilih : Makan Di Tempat (Dine In)\n";
+        cout << left << setw(4) << to_string(i + 1) + "." << setw(20) << listKeranjang[i].nama_menu << right << setw(10) << listKeranjang[i].harga_menu << setw(8) << listKeranjang[i].porsi << endl;
     }
-    else if (pilihan == 2)
-    {
-        cout << "Layanan dipilih : Makan Di Bungkus (Take Away)\n";
-    }
+
     garis('-', 40);
+
+
+    cout << "Jumlah: " << trx.jumlahItem << '\n';
+    cout << "Total Bayar : " << total << '\n';
+    
+    pauseFunc();
 }
 
-void pilihLayanan()
+int pilihLayanan()
 {
     int pilihan;
     do
@@ -168,9 +189,13 @@ void pilihLayanan()
         cin >> pilihan;
         bersihkanEnterBuffer();
 
-        if (pilihan == 1 || pilihan == 2)
+        if (pilihan == 1 )
         {
-            rincian(pilihan);
+            cout << "\nLayanan dipilih: Makan Di Tempat (Dine In)\n";
+            pauseFunc();
+        }else if (pilihan == 2)
+        {
+            cout << "\nLayanan dipilih: Dibawa Pulang (Take Away)\n";
             pauseFunc();
         }
         else
@@ -179,13 +204,72 @@ void pilihLayanan()
             pauseFunc();
         }
     } while (pilihan < 1 || pilihan > 2); // Mengulang hanya jika input salah
+
+    return pilihan;
 }
 
-void detailPesanan()
+void detailPesanan(int jumlahItem, int totalHarga, int pilihan)
 {
-    garis('=', 50);
+
+    int metode;
+    Transaksi trx;
+    urutanAntrean++;
+    trx.no_antrean = NoAntrean(urutanAntrean);
+    trx.jenisLayanan = pilihan == 1 ? "Dine In" : "Take Away";
+    trx.jumlahItem = to_string(jumlahItem);
+    trx.totalHarga = to_string(totalHarga);
+    trx.totalBayar = to_string(totalHarga);
+
+    do
+    {   
+        clearScreen();
+        garis('=', 50);
+        cout <<"            Menu Pembayaran\n";
+        garis('=', 50);
+        cout << "1. QRIS\n";
+        cout << "2. Tunai\n";
+        cout << "3. Batal\n";
+        cout << "Pilih Metode :";
+        cin >> metode;
+        bersihkanEnterBuffer();
+
+        if (metode == 1)
+        {
+            trx.metodeBayar = "QRIS";
+            trx.statusBayar = "Lunas";
+        }else if (metode == 2)
+        {
+            trx.metodeBayar = "Tunai";
+            trx.statusBayar = "Menunggu Konfirmasi";
+        }else if(metode == 3)
+        {
+            urutanAntrean--;
+            cout << "Pesanan Dibatalkan";
+            return;
+        }else {
+            cout << "Pilihan TIdak Valid! Masukan 1, 2 Atau 3 \n";
+        }
+
+    } while (metode == 3);
+
+    vector<Transaksi> daftarTransaksiAdmin;
+    rincian(trx, jumlahItem, totalHarga, listKeranjang);
+
 }
 
+//fuckinnn hellll kurangi stokkk
+
+void kurangiStok(int jumlahItem)
+{
+    for (int i = 0; i < jumlahItem; i++)
+    {
+        for (int j = 0; j < jumlahmenu; j++)
+        {
+
+        }
+    }
+}
+//fuckinnn hellll kurangi stokkk
 /////////// fucking bitch ass up
 
 void menuUtama()
@@ -313,8 +397,10 @@ void prosesPesan() {
     garis('-', 52);
     cout << "TOTAL BAYAR: Rp" << totalHarga << endl;
     garis('=', 52);
-
+    
+    
     pauseFunc();
+    detailPesanan(jumlahItem, totalHarga, pilihLayanan());
 }
 // tampilan menu wartegin
 void menuawal() {
