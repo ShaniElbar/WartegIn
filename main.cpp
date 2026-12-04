@@ -1,7 +1,29 @@
+//dr lib C++ langsung
 #include <iostream>
 #include <string>
-#include <cstdlib> // Wajib untuk system("cls") dan system("pause")
+#include <cstdlib> // Wajib untuk system("clear") dan system("pause")
+
+//Dr lib buatan sendiri 
+#include "header/utils.h"
+
 using namespace std;
+
+
+
+/// deklarasi fungsi di awal baris biar dikenali ges jadi kalau fungsinya mau di letakin dimanapun 
+//mau itu di antartika atau depok biar gak error fungsi tidak di kenali gitu 
+void tampilkanmenu();
+void menuUtama();
+void menuawal();
+void adminLoginPage();
+bool loginValidasi(string username, string password);
+void ubahMenu(int id_menu);
+void tampilkanMenuUtama();
+void adminMenuPage();
+
+
+/////////////////////////////
+
 
 const string USERNAME_ADMIN = "admin";
 const string PASSWORD_ADMIN = "password123";
@@ -19,6 +41,7 @@ struct Keranjang
     int porsi;
     int harga_menu;
 };
+
 
 Menu listMenu[] = {
     {"Nasi Putih", 50, 4000},
@@ -40,16 +63,18 @@ int jumlahmenu = sizeof(listMenu) / sizeof(listMenu[0]);
 Keranjang listKeranjang[100]; // Diberi kapasitas 100 agar tidak error compile
 
 // fungsi tampilan awal program
+void tampilkanmenu() {
+    clearScreen();
 void tampilkanmenu()
 {
     system("cls"); // Bersihkan layar sebelum tampilkan menu
 
-    cout << "\n";
-    cout << "================================================\n";
-    cout << "              DAFTAR MENU WARTEGIN\n";
-    cout << "================================================\n";
+    // cout << "\n";
+    garis('=', 53);
+    cout << "                DAFTAR MENU WARTEGIN\n";
+    garis('=', 53);
     cout << "No\tNama Menu\t\tHarga\t\tStok\n";
-    cout << "------------------------------------------------\n";
+    garis('-', 53);
 
     for (int i = 0; i < jumlahmenu; i++)
     {
@@ -66,39 +91,47 @@ void tampilkanmenu()
             cout << "Habis" << endl;
         }
     }
-    cout << "================================================\n";
+    garis('=', 52);
 }
 
 // ------------- Khusus Kode customer --------------- //
+void menuUtama() {
 void menuutama()
 {
     int pilihan;
 
+    do {
+        clearScreen();
+         // Bersihkan layar setiap tampilkan Menu Customer
+        garis('=', 60); //====================================
     do
     {
         system("cls"); // Bersihkan layar setiap tampilkan Menu Customer
         cout << "\n========================================\n";
         cout << "             MENU CUSTOMER\n";
-        cout << "========================================\n";
+        garis('=', 60); //====================================
         cout << "  1. Lihat Menu dan Mulai Pemesanan\n";
         cout << "  2. Kembali ke Menu Awal\n";
-        cout << "----------------------------------------\n";
+        garis('-', 60);  //------------------------------------
         cout << "  Pilih menu: ";
         cin >> pilihan;
+        bersihkanEnterBuffer();
 
         if (pilihan == 1)
         {
             tampilkanmenu();
-            system("pause"); // Tahan layar agar daftar menu terbaca sebelum cls lagi
+            pauseFunc();
         }
         else if (pilihan == 2)
         {
             cout << "\nKembali ke menu awal.\n";
         }
+        else {
+            clearScreen();
         else
         {
             cout << "\nPilihan tidak valid!\n";
-            system("pause");
+            pauseFunc();
         }
 
     } while (pilihan != 2);
@@ -109,35 +142,55 @@ void menuawal()
 {
     int pilihan;
 
+    do {
+    clearScreen();
+
+        garis('=', 60); //====================================
     do
     {
         system("cls"); // Bersihkan layar setiap tampilkan Menu Awal
         cout << "\n========================================\n";
         cout << "             WARTEG IN\n";
         cout << "        SISTEM PEMESANAN MAKANAN\n";
-        cout << "========================================\n";
+        garis('=', 60); //====================================
         cout << "  1. Customer (Pemesanan)\n";
         cout << "  2. Admin\n";
         cout << "  3. Keluar\n";
-        cout << "----------------------------------------\n";
+        garis('=', 60); //------------------------------------
         cout << "  Pilih menu: ";
         cin >> pilihan;
+        bersihkanEnterBuffer();
 
+        switch (pilihan) {
+            case 1:
+                menuUtama();
+                break;
         switch (pilihan)
         {
         case 1:
             menuutama();
             break;
 
+            case 2:
+                adminLoginPage();
+                break;
         case 2:
             // yang tugas admin tolong fungsinya
             break;
 
+            case 3:
+                clearScreen();
+                cout << "\nTerima kasih telah menggunakan Warteg In.\n";
+                break;
         case 3:
             system("cls");
             cout << "\nTerima kasih telah menggunakan Warteg In.\n";
             break;
 
+            default:
+                cout << "\nPilihan tidak valid! Silakan pilih 1, 2, atau 3.\n";
+                pauseFunc();
+                break;
         default:
             cout << "\nPilihan tidak valid! Silakan pilih 1, 2, atau 3.\n";
             system("pause");
@@ -196,9 +249,53 @@ void rincian(int pilihan)
 // JANGAN DI ISI DISINI!
 
 // ----------------- Khusus Kode Admin -------------------- //
+void adminLoginPage(){
+
+    string username;
+    string password;
+    const int MAXPERCOBAAN = 5;
+    int i = 1;
+
+    while(i <= MAXPERCOBAAN){
+        clearScreen();
+        garis('=', 52);
+        cout << "\tAdmin Page Login" << endl;
+        garis('=', 52);
+        cout << "Masukan Username : "; cin >> username; bersihkanEnterBuffer();
+        cout << "Masukan Password : "; password = inputPassword(); cout << "\n";
+    
+        bool apakahBenarCredentialnya = loginValidasi(username, password);
+
+        if(apakahBenarCredentialnya){
+            adminMenuPage();
+            break;
+        } else{
+            cout << "Username Atau password Salah" << endl;
+            cout << "percobaan tersisa " << MAXPERCOBAAN - i << endl;
+            pauseFunc();
+            i++;
+        }
+
+
+    }
+
+    
+
+
+}
+
+
+bool loginValidasi(string username, string password) {
+
 bool login(string username, string password)
 {
     return (username == USERNAME_ADMIN && password == PASSWORD_ADMIN);
+}
+
+void adminMenuPage(){
+    clearScreen();
+    cout << "SELAMAT DATANG DI MENU ADMIN" << endl;
+    pauseFunc();
 }
 
 void ubahMenu(int id_menu)
@@ -216,3 +313,5 @@ int main()
     menuawal();
     return 0;
 }
+
+
