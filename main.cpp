@@ -452,7 +452,7 @@ void histori()
         if (pilihan >= 1 && pilihan <= daftarTransaksiAdmin.size())
         {
             clearScreen();
-            const auto& d = daftarTransaksiAdmin[pilihan-1];
+            const auto &d = daftarTransaksiAdmin[pilihan - 1];
             garis('=', 50);
             cout << "               " << "No Antrean :" << d.no_antrean << endl;
             garis('=', 50);
@@ -717,7 +717,7 @@ void adminMenuPage()
         case 6:
             tampilkanLaporanPenjualan();
             break;
-        
+
         case 7:
             clearScreen();
             cout << "\nBerhasil keluar dari dashboard admin.\n";
@@ -971,21 +971,28 @@ void hapusMenuPage()
     pauseFunc();
 }
 
-void aturStokMenu(){
+void aturStokMenu()
+{
     int pilihMenu;
     int stokBaru;
     char isAgain;
-    while (true) {
+    while (true)
+    {
         tampilkanmenu();
-        cout << "Pilih Menu Yang Stoknya Ingin Di Ubah : "; cin >> pilihMenu; bersihkanEnterBuffer();
+        cout << "Pilih Menu Yang Stoknya Ingin Di Ubah : ";
+        cin >> pilihMenu;
+        bersihkanEnterBuffer();
 
-        if (pilihMenu < 1 || pilihMenu > jumlah_menu) {
+        if (pilihMenu < 1 || pilihMenu > jumlah_menu)
+        {
             cout << "\nNomor menu tidak valid!\n";
             pauseFunc();
             continue;
         }
 
-        cout << "Masukan Stok baru : "; cin >> stokBaru; bersihkanEnterBuffer();
+        cout << "Masukan Stok baru : ";
+        cin >> stokBaru;
+        bersihkanEnterBuffer();
 
         pilihMenu--;
         listMenu[pilihMenu].stok = stokBaru;
@@ -995,22 +1002,23 @@ void aturStokMenu(){
         clearScreen();
         tampilkanmenu();
 
-        while (true) {
+        while (true)
+        {
             cout << "Ingin tambah kembali? (Y/N): ";
             cin >> isAgain;
             bersihkanEnterBuffer();
 
-            if (isAgain == 'y' || isAgain == 'Y' || isAgain == 'n' || isAgain == 'N') {
-                break; 
+            if (isAgain == 'y' || isAgain == 'Y' || isAgain == 'n' || isAgain == 'N')
+            {
+                break;
             }
             cout << "Pilihan tidak valid! Ketik Y untuk ya atau N untuk keluar.\n";
         }
 
-        if (isAgain == 'n' || isAgain == 'N') {
-            break; 
+        if (isAgain == 'n' || isAgain == 'N')
+        {
+            break;
         }
-
-
     }
 }
 
