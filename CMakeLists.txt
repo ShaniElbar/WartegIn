@@ -9,10 +9,10 @@ add_executable(WartegIn
         src/header/models.h
         src/header/app_data.h
         src/header/utils.h
-        src/customer/customer.h
-        src/customer/customer.cpp
-        src/admin/admin.h
-        src/admin/admin.cpp
+        src/header/customer.h
+        src/header/admin.h
+        src/customer.cpp
+        src/admin.cpp
         src/utils/app_data.cpp
         src/utils/utils.cpp
         main.cpp)

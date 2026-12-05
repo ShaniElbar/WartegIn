@@ -4,8 +4,8 @@
 #include <string>
 #include <vector>
 
-#include "../admin/admin.h"
-#include "../header/utils.h"
+#include "header/admin.h"
+#include "header/utils.h"
 
 using namespace std;
 

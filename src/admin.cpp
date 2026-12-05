@@ -4,8 +4,8 @@
 #include <string>
 #include <vector>
 
-#include "../customer/customer.h"
-#include "../header/utils.h"
+#include "header/customer.h"
+#include "header/utils.h"
 
 using namespace std;
 

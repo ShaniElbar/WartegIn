@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../header/app_data.h"
+#include "app_data.h"
 
 void tampilkanmenu();
 void detailPesanan(int jumlahItem, int totalHarga, int pilihan);

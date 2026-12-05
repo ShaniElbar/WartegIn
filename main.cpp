@@ -3,8 +3,8 @@
 #include <iostream>
 
 // Dr lib buatan sendiri
-#include "src/admin/admin.h"
-#include "src/customer/customer.h"
+#include "src/header/admin.h"
+#include "src/header/customer.h"
 #include "src/header/app_data.h"
 #include "src/header/utils.h"
 
