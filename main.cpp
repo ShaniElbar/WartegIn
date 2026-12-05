@@ -42,6 +42,7 @@ void tampilkanMenuUtama();
 void adminMenuPage();
 void tambahMenuPage();
 void hapusMenuPage();
+void aturStokMenu();
 void histori();
 
 /////////////////////////////
@@ -579,8 +580,9 @@ void adminMenuPage()
         cout << "  2. Ubah Menu\n";
         cout << "  3. Tambah Menu\n";
         cout << "  4. Hapus Menu\n";
-        cout << "  5. Laporan Penjualan Hari Ini\n";
-        cout << "  6. Keluar\n";
+        cout << "  5. Atur Stok Menu\n";
+        cout << "  6. Laporan Penjualan Hari Ini\n";
+        cout << "  7. Keluar\n";
         garis('=', 60); //------------------------------------
         cout << "  Pilih menu: ";
         cin >> pilihan;
@@ -605,13 +607,17 @@ void adminMenuPage()
             hapusMenuPage();
             break;
 
-        case 5:
-            break;
+            case 5:
+                aturStokMenu();
+                break;
 
-        case 6:
-            clearScreen();
-            cout << "\nBerhasil keluar dari dashboard admin.\n";
-            break;
+            case 6:
+                break;
+            
+            case 7:
+                clearScreen();
+                cout << "\nBerhasil keluar dari dashboard admin.\n";
+                break;
 
         default:
             cout << "\nPilihan tidak valid! Silakan pilih 1, 2, atau 3.\n";
@@ -619,7 +625,7 @@ void adminMenuPage()
             break;
         }
 
-    } while (pilihan != 6);
+    } while (pilihan != 7);
 }
 
 void ubahMenuPage()
@@ -859,6 +865,49 @@ void hapusMenuPage()
     }
 
     pauseFunc();
+}
+
+void aturStokMenu(){
+    int pilihMenu;
+    int stokBaru;
+    char isAgain;
+    while (true) {
+        tampilkanmenu();
+        cout << "Pilih Menu Yang Stoknya Ingin Di Ubah : "; cin >> pilihMenu; bersihkanEnterBuffer();
+
+        if (pilihMenu < 1 || pilihMenu > jumlah_menu) {
+            cout << "\nNomor menu tidak valid!\n";
+            pauseFunc();
+            continue;
+        }
+
+        cout << "Masukan Stok baru : "; cin >> stokBaru; bersihkanEnterBuffer();
+
+        pilihMenu--;
+        listMenu[pilihMenu].stok = stokBaru;
+
+        loadingSpinner(2);
+
+        clearScreen();
+        tampilkanmenu();
+
+        while (true) {
+            cout << "Ingin tambah kembali? (Y/N): ";
+            cin >> isAgain;
+            bersihkanEnterBuffer();
+
+            if (isAgain == 'y' || isAgain == 'Y' || isAgain == 'n' || isAgain == 'N') {
+                break; 
+            }
+            cout << "Pilihan tidak valid! Ketik Y untuk ya atau N untuk keluar.\n";
+        }
+
+        if (isAgain == 'n' || isAgain == 'N') {
+            break; 
+        }
+
+
+    }
 }
 
 // ----------------- Akhir Khusus Kode Admin ----------------- //
