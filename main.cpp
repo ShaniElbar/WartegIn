@@ -5,27 +5,29 @@
 #include <iomanip>
 #include <cstdlib> // Wajib untuk system("clear") dan system("pause")
 
-// Dr lib buatan sendiri 
+// Dr lib buatan sendiri
 #include "header/utils.h"
 
 using namespace std;
 
 // simpan struct disini
 
-struct Menu {
+struct Menu
+{
     string nama_menu;
     int stok;
     int harga;
 };
 
-struct Keranjang {
+struct Keranjang
+{
     string nama_menu;
     int porsi;
     int harga_menu;
 };
 
-/// deklarasi fungsi di awal baris biar dikenali ges jadi kalau fungsinya mau di letakin dimanapun 
-//mau itu di antartika atau depok biar gak error fungsi tidak di kenali gitu 
+/// deklarasi fungsi di awal baris biar dikenali ges jadi kalau fungsinya mau di letakin dimanapun
+// mau itu di antartika atau depok biar gak error fungsi tidak di kenali gitu
 void tampilkanmenu();
 void detailPesanan(int jumlahItem, int totalHarga, int pilihan);
 void menuUtama();
@@ -40,7 +42,7 @@ void tampilkanMenuUtama();
 void adminMenuPage();
 void tambahMenuPage();
 void hapusMenuPage();
-
+void histori();
 
 /////////////////////////////
 
@@ -48,7 +50,7 @@ const string USERNAME_ADMIN = "admin";
 const string PASSWORD_ADMIN = "password123";
 const int MAX_MENU = 100;
 
-struct ItemPesanan  
+struct ItemPesanan
 {
     int idMenu;
     string namaMenu;
@@ -68,7 +70,7 @@ struct Transaksi
     string statusBayar;
 };
 
-// vector<Transaksi> daftarTransaksiAdmin;
+vector<Transaksi> daftarTransaksiAdmin;
 int urutanAntrean = 0;
 
 void rincian(Transaksi trx, int jumlahItem, int total, Keranjang listKeranjang[]);
@@ -86,8 +88,7 @@ Menu listMenu[MAX_MENU] = {
     {"Sayur Sop", 20, 4000},
     {"Usus Goreng", 20, 3000},
     {"Kerupuk Putih", 40, 2000},
-    {"Es Teh Manis", 35, 3500}
-};
+    {"Es Teh Manis", 35, 3500}};
 
 int jumlah_menu = 13;
 
@@ -104,7 +105,8 @@ void tampilkanmenu()
     cout << "No\tNama Menu\t\tHarga\t\tStok\n";
     garis('-', 53);
 
-    for (int i = 0; i < jumlah_menu; i++) {
+    for (int i = 0; i < jumlah_menu; i++)
+    {
         cout << i + 1 << "\t"
              << listMenu[i].nama_menu << "\t\t"
              << "Rp" << listMenu[i].harga << "\t\t";
@@ -123,7 +125,7 @@ void tampilkanmenu()
 
 // ------------- Khusus Kode Customer --------------- //
 
-// Fitur no 3 
+// Fitur no 3
 /////////// fucking bitch ass up
 
 string NoAntrean(int urutan)
@@ -131,10 +133,12 @@ string NoAntrean(int urutan)
     if (urutan < 10)
     {
         return "A-00" + to_string(urutan);
-    }else if(urutan < 100)
+    }
+    else if (urutan < 100)
     {
         return "A-0" + to_string(urutan);
-    }else
+    }
+    else
     {
         return "A-" + to_string(urutan);
     }
@@ -143,13 +147,11 @@ string NoAntrean(int urutan)
 void prosesBayar(
     vector<ItemPesanan> keranjang,
     int totalBayar,
-    const string& jenisLayanan,
-    vector<Transaksi>& daftarTransaksiAdmin,
-    int& counterAntrean
-)
+    const string &jenisLayanan,
+    vector<Transaksi> &daftarTransaksiAdmin,
+    int &counterAntrean)
 {
- Transaksi trx;
-
+    Transaksi trx;
 }
 
 void rincian(Transaksi trx, int jumlahItem, int total, Keranjang listKeranjang[])
@@ -163,7 +165,7 @@ void rincian(Transaksi trx, int jumlahItem, int total, Keranjang listKeranjang[]
     cout << "Metode Bayar: " << trx.metodeBayar << '\n';
     cout << "Status: " << trx.statusBayar << '\n';
     garis('-', 40);
-    
+
     for (int i = 0; i < jumlahItem; i++)
     {
         cout << left << setw(4) << to_string(i + 1) + "." << setw(20) << listKeranjang[i].nama_menu << right << setw(10) << listKeranjang[i].harga_menu << setw(8) << listKeranjang[i].porsi << endl;
@@ -171,10 +173,9 @@ void rincian(Transaksi trx, int jumlahItem, int total, Keranjang listKeranjang[]
 
     garis('-', 40);
 
-
     cout << "Jumlah: " << trx.jumlahItem << '\n';
     cout << "Total Bayar : " << total << '\n';
-    
+
     pauseFunc();
 }
 
@@ -194,11 +195,12 @@ int pilihLayanan()
         cin >> pilihan;
         bersihkanEnterBuffer();
 
-        if (pilihan == 1 )
+        if (pilihan == 1)
         {
             cout << "\nLayanan dipilih: Makan Di Tempat (Dine In)\n";
             pauseFunc();
-        }else if (pilihan == 2)
+        }
+        else if (pilihan == 2)
         {
             cout << "\nLayanan dipilih: Dibawa Pulang (Take Away)\n";
             pauseFunc();
@@ -226,10 +228,10 @@ void detailPesanan(int jumlahItem, int totalHarga, int pilihan)
     trx.totalBayar = to_string(totalHarga);
 
     do
-    {   
+    {
         clearScreen();
         garis('=', 50);
-        cout <<"            Menu Pembayaran\n";
+        cout << "            Menu Pembayaran\n";
         garis('=', 50);
         cout << "1. QRIS\n";
         cout << "2. Tunai\n";
@@ -242,27 +244,30 @@ void detailPesanan(int jumlahItem, int totalHarga, int pilihan)
         {
             trx.metodeBayar = "QRIS";
             trx.statusBayar = "Lunas";
-        }else if (metode == 2)
+        }
+        else if (metode == 2)
         {
             trx.metodeBayar = "Tunai";
             trx.statusBayar = "Menunggu Konfirmasi";
-        }else if(metode == 3)
+        }
+        else if (metode == 3)
         {
             urutanAntrean--;
             cout << "Pesanan Dibatalkan";
             return;
-        }else {
+        }
+        else
+        {
             cout << "Pilihan TIdak Valid! Masukan 1, 2 Atau 3 \n";
         }
 
     } while (metode == 3);
 
-    vector<Transaksi> daftarTransaksiAdmin;
+    daftarTransaksiAdmin.push_back(trx);
     rincian(trx, jumlahItem, totalHarga, listKeranjang);
-
 }
 
-//fuckinnn hellll kurangi stokkk
+// fuckinnn hellll kurangi stokkk
 
 void kurangiStok(int jumlahItem)
 {
@@ -270,11 +275,10 @@ void kurangiStok(int jumlahItem)
     {
         for (int j = 0; j < jumlah_menu; j++)
         {
-
         }
     }
 }
-//fuckinnn hellll kurangi stokkk
+// fuckinnn hellll kurangi stokkk
 /////////// fucking bitch ass up
 
 void menuUtama()
@@ -289,17 +293,23 @@ void menuUtama()
         garis('=', 60);
         cout << "  1. Lihat Menu dan Mulai Pemesanan\n";
         cout << "  2. Kembali ke Menu Awal\n";
+        cout << "  3. Histori Pemesanan\n";
         garis('-', 60);
         cout << "  Pilih menu: ";
         cin >> pilihan;
         bersihkanEnterBuffer();
 
-        if (pilihan == 1) {
+        if (pilihan == 1)
+        {
             prosesPesan();
         }
         else if (pilihan == 2)
         {
             cout << "\nKembali ke menu awal.\n";
+        }
+        else if (pilihan == 3)
+        {
+            histori();
         }
         else
         {
@@ -310,13 +320,61 @@ void menuUtama()
     } while (pilihan != 2);
 }
 
-void prosesPesan() {
+void histori()
+{
+    clearScreen();
+    int nomer = 1;
+    int pilihan;
+    garis('=', 40);
+    cout << "           MENU HISTORI\n";
+    garis('-', 40);
+
+    if (daftarTransaksiAdmin.empty())
+    {
+        cout << "Tidak Ada Data Transaksi\n";
+    }
+    else
+    {
+        for (const auto &trx : daftarTransaksiAdmin)
+        {
+            cout << nomer++ << ". ";
+            cout << trx.no_antrean << endl;
+        }
+
+        cout << "Pilih No: ";
+        cin >> pilihan;
+        bersihkanEnterBuffer();
+
+        if (pilihan >= 1 && pilihan <= daftarTransaksiAdmin.size())
+        {
+            clearScreen();
+            const auto& d = daftarTransaksiAdmin[pilihan-1];
+            garis('=', 50);
+            cout << "               " << "No Antrean :" << d.no_antrean << endl;
+            garis('=', 50);
+            cout << left << setw(10) << "Layanan: " << d.jenisLayanan << endl;
+            cout << left << setw(10) << "Status: " << d.statusBayar << endl;
+            cout << left << setw(10) << "Jumlah: " << d.jumlahItem << endl;
+            cout << left << setw(10) << "Total: " << d.totalBayar << endl;
+            garis('=', 50);
+            pauseFunc();
+        }
+    }
+
+    garis('-', 40);
+
+    pauseFunc();
+}
+
+void prosesPesan()
+{
     int pilihanMenu, porsi;
     int jumlahItem = 0;
     int totalHarga = 0;
     char tambah = 'Y';
 
-    do {
+    do
+    {
         tampilkanmenu();
 
         cout << "\nPilih nomor menu: ";
@@ -324,14 +382,16 @@ void prosesPesan() {
         bersihkanEnterBuffer();
 
         // Validasi nomor menu
-        if (pilihanMenu < 1 || pilihanMenu > jumlah_menu) {
+        if (pilihanMenu < 1 || pilihanMenu > jumlah_menu)
+        {
             cout << "Nomor menu tidak valid!\n";
             pauseFunc();
             continue;
         }
 
         // Cek stok
-        if (listMenu[pilihanMenu - 1].stok <= 0) {
+        if (listMenu[pilihanMenu - 1].stok <= 0)
+        {
             cout << "Menu sedang habis!\n";
             pauseFunc();
             continue;
@@ -342,13 +402,15 @@ void prosesPesan() {
         bersihkanEnterBuffer();
 
         // Validasi porsi
-        if (porsi < 1) {
+        if (porsi < 1)
+        {
             cout << "Jumlah porsi minimal 1!\n";
             pauseFunc();
             continue;
         }
 
-        if (porsi > listMenu[pilihanMenu - 1].stok) {
+        if (porsi > listMenu[pilihanMenu - 1].stok)
+        {
             cout << "Stok tidak mencukupi!\n";
             pauseFunc();
             continue;
@@ -377,7 +439,8 @@ void prosesPesan() {
     } while (tambah == 'Y' || tambah == 'y');
 
     // Cek keranjang kosong
-    if (jumlahItem == 0) {
+    if (jumlahItem == 0)
+    {
         cout << "Keranjang kosong!\n";
         pauseFunc();
         return;
@@ -390,7 +453,8 @@ void prosesPesan() {
     cout << "             RINGKASAN PESANAN\n";
     garis('=', 52);
 
-    for (int i = 0; i < jumlahItem; i++) {
+    for (int i = 0; i < jumlahItem; i++)
+    {
         int subtotal = listKeranjang[i].porsi *
                        listKeranjang[i].harga_menu;
 
@@ -403,16 +467,17 @@ void prosesPesan() {
     garis('-', 52);
     cout << "TOTAL BAYAR: Rp" << totalHarga << endl;
     garis('=', 52);
-    
-    
+
     pauseFunc();
     detailPesanan(jumlahItem, totalHarga, pilihLayanan());
 }
 // tampilan menu wartegin
-void menuawal() {
+void menuawal()
+{
     int pilihan;
 
-    do {
+    do
+    {
         clearScreen();
 
         garis('=', 60); //====================================
@@ -429,23 +494,23 @@ void menuawal() {
 
         switch (pilihan)
         {
-            case 1:
-                menuUtama();
-                break;
+        case 1:
+            menuUtama();
+            break;
 
-            case 2:
-                adminLoginPage();
-                break;
+        case 2:
+            adminLoginPage();
+            break;
 
-            case 3:
-                clearScreen();
-                cout << "\nTerima kasih telah menggunakan Warteg In.\n";
-                break;
+        case 3:
+            clearScreen();
+            cout << "\nTerima kasih telah menggunakan Warteg In.\n";
+            break;
 
-            default:
-                cout << "\nPilihan tidak valid! Silakan pilih 1, 2, atau 3.\n";
-                pauseFunc();
-                break;
+        default:
+            cout << "\nPilihan tidak valid! Silakan pilih 1, 2, atau 3.\n";
+            pauseFunc();
+            break;
         }
 
     } while (pilihan != 3);
@@ -490,9 +555,7 @@ void adminLoginPage()
             pauseFunc();
             i++;
         }
-
     }
-
 }
 
 bool loginValidasi(string username, string password)
@@ -500,10 +563,12 @@ bool loginValidasi(string username, string password)
     return (username == USERNAME_ADMIN && password == PASSWORD_ADMIN);
 }
 
-void adminMenuPage(){
+void adminMenuPage()
+{
     int pilihan;
 
-    do {
+    do
+    {
         clearScreen();
 
         garis('=', 60); //====================================
@@ -521,48 +586,51 @@ void adminMenuPage(){
         cin >> pilihan;
         bersihkanEnterBuffer();
 
-        switch (pilihan) {
-            case 1:
-                tampilkanmenu();
-                pauseFunc();
-                break;
+        switch (pilihan)
+        {
+        case 1:
+            tampilkanmenu();
+            pauseFunc();
+            break;
 
-            case 2:
-                ubahMenuPage();
-                break;
+        case 2:
+            ubahMenuPage();
+            break;
 
-            case 3:
-                tambahMenuPage();
-                break;
+        case 3:
+            tambahMenuPage();
+            break;
 
-            case 4:
-                hapusMenuPage();
-                break;
+        case 4:
+            hapusMenuPage();
+            break;
 
-            case 5:
-                break;
+        case 5:
+            break;
 
-            case 6:
-                clearScreen();
-                cout << "\nBerhasil keluar dari dashboard admin.\n";
-                break;
+        case 6:
+            clearScreen();
+            cout << "\nBerhasil keluar dari dashboard admin.\n";
+            break;
 
-            default:
-                cout << "\nPilihan tidak valid! Silakan pilih 1, 2, atau 3.\n";
-                pauseFunc();
-                break;
+        default:
+            cout << "\nPilihan tidak valid! Silakan pilih 1, 2, atau 3.\n";
+            pauseFunc();
+            break;
         }
 
     } while (pilihan != 6);
 }
 
-void ubahMenuPage() {
+void ubahMenuPage()
+{
     int id_menu = -1;
 
     tampilkanmenu();
 
     cout << "\nPilih nomor menu yang ingin diubah: ";
-    if (!(cin >> id_menu)) {
+    if (!(cin >> id_menu))
+    {
         cin.clear();
         bersihkanEnterBuffer();
         cout << "Input harus berupa angka!\n";
@@ -571,7 +639,8 @@ void ubahMenuPage() {
     bersihkanEnterBuffer();
 
     int index = id_menu - 1;
-    if (index < 0 || index >= jumlah_menu) {
+    if (index < 0 || index >= jumlah_menu)
+    {
         cout << "Nomor menu tidak valid!\n";
         return;
     }
@@ -584,41 +653,55 @@ void ubahMenuPage() {
 
     cout << "Nama menu [" << dataBaru.nama_menu << "] : ";
     getline(cin, input);
-    if (!input.empty()) {
+    if (!input.empty())
+    {
         dataBaru.nama_menu = input;
     }
 
     cout << "Stok [" << dataBaru.stok << "]           : ";
     getline(cin, input);
-    if (!input.empty()) {
-        try {
+    if (!input.empty())
+    {
+        try
+        {
             dataBaru.stok = stoi(input);
-        } catch (...) {
+        }
+        catch (...)
+        {
             cout << "Input stok tidak valid, tetap memakai nilai lama.\n";
         }
     }
 
     cout << "Harga [" << dataBaru.harga << "]        : ";
     getline(cin, input);
-    if (!input.empty()) {
-        try {
+    if (!input.empty())
+    {
+        try
+        {
             dataBaru.harga = stoi(input);
-        } catch (...) {
+        }
+        catch (...)
+        {
             cout << "Input harga tidak valid, tetap memakai nilai lama.\n";
         }
     }
 
     clearScreen();
 
-    if(ubahMenu(index, dataBaru)) {
+    if (ubahMenu(index, dataBaru))
+    {
         cout << "\nMenu berhasil diperbarui!\n";
-    } else {
+    }
+    else
+    {
         cout << "\nTerjadi kesalahan saat mengubah menu!\n";
     }
 }
 
-bool ubahMenu(int id_menu, Menu data_baru) {
-    if (id_menu >= 0 && id_menu < jumlah_menu) {
+bool ubahMenu(int id_menu, Menu data_baru)
+{
+    if (id_menu >= 0 && id_menu < jumlah_menu)
+    {
         listMenu[id_menu] = data_baru;
         return true;
     }
@@ -626,17 +709,19 @@ bool ubahMenu(int id_menu, Menu data_baru) {
     return false;
 }
 
-void tambahMenuPage() {
+void tambahMenuPage()
+{
     char mauLagi;
 
-    while (true) {
+    while (true)
+    {
         clearScreen();
         garis('=', 60);
         cout << "                       TAMBAH MENU\n";
         garis('=', 60);
 
-     
-        if (jumlah_menu >= MAX_MENU) {
+        if (jumlah_menu >= MAX_MENU)
+        {
             cout << "Kapasitas menu sudah penuh (Maksimal " << MAX_MENU << " menu)!\n";
             pauseFunc();
             break;
@@ -645,60 +730,65 @@ void tambahMenuPage() {
         Menu menuBaru;
         string input;
 
-   
         cout << "Masukkan Nama Menu : ";
         getline(cin, menuBaru.nama_menu);
 
-        if (menuBaru.nama_menu.empty()) {
+        if (menuBaru.nama_menu.empty())
+        {
             cout << "\nNama menu tidak boleh kosong! Silakan ulangi.\n";
             pauseFunc();
             continue;
         }
 
-   
         bool sudahAda = false;
-        for (int i = 0; i < jumlah_menu; i++) {
-            if (listMenu[i].nama_menu == menuBaru.nama_menu) {
+        for (int i = 0; i < jumlah_menu; i++)
+        {
+            if (listMenu[i].nama_menu == menuBaru.nama_menu)
+            {
                 sudahAda = true;
                 break;
             }
         }
-        if (sudahAda) {
+        if (sudahAda)
+        {
             cout << "\nMenu '" << menuBaru.nama_menu << "' sudah ada di daftar!\n";
             pauseFunc();
             continue;
         }
 
-     
         cout << "Masukkan Harga     : Rp";
         getline(cin, input);
-        try {
+        try
+        {
             menuBaru.harga = stoi(input);
-        } catch (...) {
+        }
+        catch (...)
+        {
             cout << "\nInput harga harus berupa angka! Silakan ulangi.\n";
             pauseFunc();
             continue;
         }
 
-   
         cout << "Masukkan Stok      : ";
         getline(cin, input);
-        try {
+        try
+        {
             menuBaru.stok = stoi(input);
-        } catch (...) {
+        }
+        catch (...)
+        {
             cout << "\nInput stok harus berupa angka! Silakan ulangi.\n";
             pauseFunc();
             continue;
         }
 
-       
-        if (menuBaru.harga <= 0 || menuBaru.stok < 0) {
+        if (menuBaru.harga <= 0 || menuBaru.stok < 0)
+        {
             cout << "\nHarga harus lebih dari 0 dan stok tidak boleh minus!\n";
             pauseFunc();
             continue;
         }
 
-     
         listMenu[jumlah_menu] = menuBaru;
         jumlah_menu++;
 
@@ -709,24 +799,28 @@ void tambahMenuPage() {
         tampilkanmenu();
         cout << "\nMenu '" << menuBaru.nama_menu << "' berhasil ditambahkan!\n";
 
-        while (true) {
+        while (true)
+        {
             cout << "Ingin tambah kembali? (Y/N): ";
             cin >> mauLagi;
             bersihkanEnterBuffer();
 
-            if (mauLagi == 'y' || mauLagi == 'Y' || mauLagi == 'n' || mauLagi == 'N') {
-                break; 
+            if (mauLagi == 'y' || mauLagi == 'Y' || mauLagi == 'n' || mauLagi == 'N')
+            {
+                break;
             }
             cout << "Pilihan tidak valid! Ketik Y untuk ya atau N untuk keluar.\n";
         }
 
-        if (mauLagi == 'n' || mauLagi == 'N') {
-            break; 
+        if (mauLagi == 'n' || mauLagi == 'N')
+        {
+            break;
         }
     }
 }
 // ----------------- Hapus menu admin ----------------- //
-void hapusMenuPage() {
+void hapusMenuPage()
+{
     int pilihan;
     char konfirmasi;
 
@@ -736,7 +830,8 @@ void hapusMenuPage() {
     cin >> pilihan;
     bersihkanEnterBuffer();
 
-    if (pilihan < 1 || pilihan > jumlah_menu) {
+    if (pilihan < 1 || pilihan > jumlah_menu)
+    {
         cout << "\nNomor menu tidak valid!\n";
         pauseFunc();
         return;
@@ -747,15 +842,19 @@ void hapusMenuPage() {
     cin >> konfirmasi;
     bersihkanEnterBuffer();
 
-    if (konfirmasi == 'Y' || konfirmasi == 'y') {
-        for (int i = pilihan - 1; i < jumlah_menu - 1; i++) {
+    if (konfirmasi == 'Y' || konfirmasi == 'y')
+    {
+        for (int i = pilihan - 1; i < jumlah_menu - 1; i++)
+        {
             listMenu[i] = listMenu[i + 1];
         }
 
         jumlah_menu--;
 
         cout << "\nMenu berhasil dihapus!\n";
-    } else {
+    }
+    else
+    {
         cout << "\nPenghapusan dibatalkan.\n";
     }
 
