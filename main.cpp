@@ -26,6 +26,40 @@ struct Keranjang
     int harga_menu;
 };
 
+struct ItemPesanan
+{
+    int idMenu;
+    string namaMenu;
+    int hargaSatuan;
+    int porsi;
+    int subtotal;
+};
+
+struct Transaksi
+{
+    string no_antrean;
+    string jenisLayanan;
+    int jumlahItem;
+    int totalHarga;
+    int totalBayar;
+    string metodeBayar;
+    string statusBayar;
+};
+
+struct RingkasanPenjualan
+{
+    int jumlahTransaksi = 0;
+    int totalNilaiTransaksi = 0;
+    int omzetLunas = 0;
+    int nilaiMenungguKonfirmasi = 0;
+    int transaksiLunas = 0;
+    int transaksiMenungguKonfirmasi = 0;
+    int dineIn = 0;
+    int takeAway = 0;
+    int pembayaranQRIS = 0;
+    int pembayaranTunai = 0;
+};
+
 /// deklarasi fungsi di awal baris biar dikenali ges jadi kalau fungsinya mau di letakin dimanapun
 // mau itu di antartika atau depok biar gak error fungsi tidak di kenali gitu
 void tampilkanmenu();
@@ -44,6 +78,9 @@ void tambahMenuPage();
 void hapusMenuPage();
 void aturStokMenu();
 void histori();
+void rincian(Transaksi trx, int jumlahItem, int total, Keranjang listKeranjang[]);
+RingkasanPenjualan hitungLaporanPenjualan();
+void tampilkanLaporanPenjualan();
 
 /////////////////////////////
 
@@ -51,30 +88,9 @@ const string USERNAME_ADMIN = "admin";
 const string PASSWORD_ADMIN = "password123";
 const int MAX_MENU = 100;
 
-struct ItemPesanan
-{
-    int idMenu;
-    string namaMenu;
-    int hargaSatuan;
-    int porsi;
-    int subtotal;
-};
-
-struct Transaksi
-{
-    string no_antrean;
-    string jenisLayanan;
-    string jumlahItem;
-    string totalHarga;
-    string totalBayar;
-    string metodeBayar;
-    string statusBayar;
-};
 
 vector<Transaksi> daftarTransaksiAdmin;
 int urutanAntrean = 0;
-
-void rincian(Transaksi trx, int jumlahItem, int total, Keranjang listKeranjang[]);
 
 Menu listMenu[MAX_MENU] = {
     {"Nasi Putih", 50, 4000},
@@ -224,9 +240,9 @@ void detailPesanan(int jumlahItem, int totalHarga, int pilihan)
     urutanAntrean++;
     trx.no_antrean = NoAntrean(urutanAntrean);
     trx.jenisLayanan = pilihan == 1 ? "Dine In" : "Take Away";
-    trx.jumlahItem = to_string(jumlahItem);
-    trx.totalHarga = to_string(totalHarga);
-    trx.totalBayar = to_string(totalHarga);
+    trx.jumlahItem = jumlahItem;
+    trx.totalHarga = totalHarga;
+    trx.totalBayar = totalHarga;
 
     do
     {
@@ -266,6 +282,82 @@ void detailPesanan(int jumlahItem, int totalHarga, int pilihan)
 
     daftarTransaksiAdmin.push_back(trx);
     rincian(trx, jumlahItem, totalHarga, listKeranjang);
+}
+
+RingkasanPenjualan hitungLaporanPenjualan()
+{
+    RingkasanPenjualan ringkasan;
+
+    for (const auto &trx : daftarTransaksiAdmin)
+    {
+        ringkasan.jumlahTransaksi++;
+        ringkasan.totalNilaiTransaksi += trx.totalBayar;
+
+        if (trx.statusBayar == "Lunas")
+        {
+            ringkasan.transaksiLunas++;
+            ringkasan.omzetLunas += trx.totalBayar;
+        }
+        else if (trx.statusBayar == "Menunggu Konfirmasi")
+        {
+            ringkasan.transaksiMenungguKonfirmasi++;
+            ringkasan.nilaiMenungguKonfirmasi += trx.totalBayar;
+        }
+
+        if (trx.jenisLayanan == "Dine In")
+        {
+            ringkasan.dineIn++;
+        }
+        else if (trx.jenisLayanan == "Take Away")
+        {
+            ringkasan.takeAway++;
+        }
+
+        if (trx.metodeBayar == "QRIS")
+        {
+            ringkasan.pembayaranQRIS++;
+        }
+        else if (trx.metodeBayar == "Tunai")
+        {
+            ringkasan.pembayaranTunai++;
+        }
+    }
+
+    return ringkasan;
+}
+
+void tampilkanLaporanPenjualan()
+{
+    clearScreen();
+    garis('=', 52);
+    cout << "             LAPORAN PENJUALAN\n";
+    cout << "                Sesi Berjalan\n";
+    garis('=', 52);
+
+    const RingkasanPenjualan ringkasan = hitungLaporanPenjualan();
+    if (ringkasan.jumlahTransaksi == 0)
+    {
+        cout << "Belum ada transaksi.\n";
+        garis('=', 52);
+        pauseFunc();
+        return;
+    }
+
+    cout << "Jumlah transaksi             : " << ringkasan.jumlahTransaksi << '\n';
+    cout << "Total nilai transaksi        : Rp" << ringkasan.totalNilaiTransaksi << '\n';
+    cout << "Rata-rata per transaksi      : Rp"
+         << ringkasan.totalNilaiTransaksi / ringkasan.jumlahTransaksi << '\n';
+    cout << "Omzet transaksi lunas        : Rp" << ringkasan.omzetLunas
+         << " (" << ringkasan.transaksiLunas << " transaksi)\n";
+    cout << "Nilai menunggu konfirmasi    : Rp" << ringkasan.nilaiMenungguKonfirmasi
+         << " (" << ringkasan.transaksiMenungguKonfirmasi << " transaksi)\n";
+    garis('-', 52);
+    cout << "Dine In                      : " << ringkasan.dineIn << " transaksi\n";
+    cout << "Take Away                    : " << ringkasan.takeAway << " transaksi\n";
+    cout << "Pembayaran QRIS              : " << ringkasan.pembayaranQRIS << " transaksi\n";
+    cout << "Pembayaran Tunai             : " << ringkasan.pembayaranTunai << " transaksi\n";
+    garis('=', 52);
+    pauseFunc();
 }
 
 // fuckinnn hellll kurangi stokkk
@@ -581,7 +673,7 @@ void adminMenuPage()
         cout << "  3. Tambah Menu\n";
         cout << "  4. Hapus Menu\n";
         cout << "  5. Atur Stok Menu\n";
-        cout << "  6. Laporan Penjualan Hari Ini\n";
+        cout << "  6. Laporan Penjualan\n";
         cout << "  7. Keluar\n";
         garis('=', 60); //------------------------------------
         cout << "  Pilih menu: ";
@@ -612,6 +704,7 @@ void adminMenuPage()
                 break;
 
             case 6:
+                tampilkanLaporanPenjualan();
                 break;
             
             case 7:
