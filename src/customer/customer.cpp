@@ -1,19 +1,18 @@
 #include "customer.h"
-#include <iostream>
-#include <vector>
-#include <string>
 #include <iomanip>
+#include <iostream>
+#include <string>
+#include <vector>
 
-#include "../header/utils.h"
 #include "../admin/admin.h"
+#include "../header/utils.h"
 
 using namespace std;
 
 // ------------- Khusus Kode Customer --------------- //
 
 // Fitur no 3
-string NoAntrean(int urutan)
-{
+string NoAntrean(int urutan) {
     if (urutan < 10) {
         return "A-00" + to_string(urutan);
     } else if (urutan < 100) {
@@ -23,18 +22,14 @@ string NoAntrean(int urutan)
     }
 }
 
-void prosesBayar(
-    vector<ItemPesanan> keranjang,
-    int totalBayar,
-    const string &jenisLayanan,
-    vector<Transaksi> &daftarTransaksiAdmin,
-    int &counterAntrean)
-{
+void prosesBayar(vector<ItemPesanan> keranjang, int totalBayar,
+                 const string &jenisLayanan,
+                 vector<Transaksi> &daftarTransaksiAdmin, int &counterAntrean) {
     Transaksi trx;
 }
 
-void rincian(Transaksi trx, int jumlahItem, int total, Keranjang listKeranjang[])
-{
+void rincian(Transaksi trx, int jumlahItem, int total,
+             Keranjang listKeranjang[]) {
     clearScreen();
     garis('=', 40);
     cout << "           RINCIAN PESANAN\n";
@@ -46,7 +41,10 @@ void rincian(Transaksi trx, int jumlahItem, int total, Keranjang listKeranjang[]
     garis('-', 40);
 
     for (int i = 0; i < jumlahItem; i++) {
-        cout << left << setw(4) << to_string(i + 1) + "." << setw(20) << listKeranjang[i].nama_menu << right << setw(10) << listKeranjang[i].harga_menu << setw(8) << listKeranjang[i].porsi << endl;
+        cout << left << setw(4) << to_string(i + 1) + "." << setw(20)
+             << listKeranjang[i].nama_menu << right << setw(10)
+             << listKeranjang[i].harga_menu << setw(8) << listKeranjang[i].porsi
+             << endl;
     }
 
     garis('-', 40);
@@ -57,8 +55,7 @@ void rincian(Transaksi trx, int jumlahItem, int total, Keranjang listKeranjang[]
     pauseFunc();
 }
 
-int pilihLayanan()
-{
+int pilihLayanan() {
     int pilihan;
     do {
         clearScreen();
@@ -87,8 +84,7 @@ int pilihLayanan()
     return pilihan;
 }
 
-void detailPesanan(int jumlahItem, int totalHarga, int pilihan)
-{
+void detailPesanan(int jumlahItem, int totalHarga, int pilihan) {
     int metode;
     Transaksi trx;
     urutanAntrean++;
@@ -113,12 +109,10 @@ void detailPesanan(int jumlahItem, int totalHarga, int pilihan)
         if (metode == 1) {
             trx.metodeBayar = QRIS;
             trx.statusBayar = LUNAS;
-        } else if (metode == 2)
-        {
+        } else if (metode == 2) {
             trx.metodeBayar = TUNAI;
             trx.statusBayar = MENUNGGU_KONFIRMASI;
-        } else if (metode == 3)
-        {
+        } else if (metode == 3) {
             urutanAntrean--;
             cout << "Pesanan Dibatalkan";
             return;
@@ -132,17 +126,14 @@ void detailPesanan(int jumlahItem, int totalHarga, int pilihan)
     rincian(trx, jumlahItem, totalHarga, listKeranjang);
 }
 
-void kurangiStok(int jumlahItem)
-{
+void kurangiStok(int jumlahItem) {
     for (int i = 0; i < jumlahItem; i++) {
-        for (int j = 0; j < jumlah_menu; j++)
-        {
+        for (int j = 0; j < jumlah_menu; j++) {
         }
     }
 }
 
-void menuUtama()
-{
+void menuUtama() {
     int pilihan;
 
     do {
@@ -172,8 +163,7 @@ void menuUtama()
     } while (pilihan != 2);
 }
 
-void histori()
-{
+void histori() {
     clearScreen();
     int nomer = 1;
     int pilihan;
@@ -213,8 +203,7 @@ void histori()
     pauseFunc();
 }
 
-void prosesPesan()
-{
+void prosesPesan() {
     int pilihanMenu, porsi;
     int jumlahItem = 0;
     int totalHarga = 0;
@@ -264,8 +253,7 @@ void prosesPesan()
 
         listKeranjang[jumlahItem].porsi = porsi;
 
-        listKeranjang[jumlahItem].harga_menu =
-            listMenu[pilihanMenu - 1].harga;
+        listKeranjang[jumlahItem].harga_menu = listMenu[pilihanMenu - 1].harga;
 
         int subtotal = porsi * listMenu[pilihanMenu - 1].harga;
         totalHarga += subtotal;
@@ -295,13 +283,10 @@ void prosesPesan()
     garis('=', 52);
 
     for (int i = 0; i < jumlahItem; i++) {
-        int subtotal = listKeranjang[i].porsi *
-                       listKeranjang[i].harga_menu;
+        int subtotal = listKeranjang[i].porsi * listKeranjang[i].harga_menu;
 
-        cout << i + 1 << ". "
-             << listKeranjang[i].nama_menu
-             << " x" << listKeranjang[i].porsi
-             << " = Rp" << subtotal << endl;
+        cout << i + 1 << ". " << listKeranjang[i].nama_menu << " x"
+             << listKeranjang[i].porsi << " = Rp" << subtotal << endl;
     }
 
     garis('-', 52);
@@ -312,8 +297,7 @@ void prosesPesan()
     detailPesanan(jumlahItem, totalHarga, pilihLayanan());
 }
 // tampilan menu wartegin
-void menuawal()
-{
+void menuawal() {
     int pilihan;
 
     do {

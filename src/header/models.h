@@ -2,22 +2,19 @@
 
 #include <string>
 
-struct Menu
-{
+struct Menu {
     std::string nama_menu;
     int stok;
     int harga;
 };
 
-struct Keranjang
-{
+struct Keranjang {
     std::string nama_menu;
     int porsi;
     int harga_menu;
 };
 
-struct ItemPesanan
-{
+struct ItemPesanan {
     int idMenu;
     std::string namaMenu;
     int hargaSatuan;
@@ -25,8 +22,7 @@ struct ItemPesanan
     int subtotal;
 };
 
-struct Transaksi
-{
+struct Transaksi {
     std::string no_antrean;
     std::string jenisLayanan;
     int jumlahItem;
@@ -36,8 +32,7 @@ struct Transaksi
     std::string statusBayar;
 };
 
-struct RingkasanPenjualan
-{
+struct RingkasanPenjualan {
     int jumlahTransaksi = 0;
     int totalNilaiTransaksi = 0;
     int omzetLunas = 0;

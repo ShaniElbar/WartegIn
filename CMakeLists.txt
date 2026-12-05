@@ -6,13 +6,13 @@ set(CMAKE_CXX_STANDARD 14)
 include_directories(header)
 
 add_executable(WartegIn
-        header/models.h
-        header/app_data.h
-        header/utils.h
-        customer/customer.h
-        customer/customer.cpp
-        admin/admin.h
-        admin/admin.cpp
-        utils/app_data.cpp
-        utils/utils.cpp
+        src/header/models.h
+        src/header/app_data.h
+        src/header/utils.h
+        src/customer/customer.h
+        src/customer/customer.cpp
+        src/admin/admin.h
+        src/admin/admin.cpp
+        src/utils/app_data.cpp
+        src/utils/utils.cpp
         main.cpp)

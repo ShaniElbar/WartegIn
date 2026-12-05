@@ -1,8 +1,8 @@
 #include "admin.h"
-#include <iostream>
-#include <vector>
-#include <string>
 #include <iomanip>
+#include <iostream>
+#include <string>
+#include <vector>
 
 #include "../customer/customer.h"
 #include "../header/utils.h"
@@ -10,8 +10,7 @@
 using namespace std;
 
 // ----------------- Khusus Kode Admin -------------------- //
-void adminLoginPage()
-{
+void adminLoginPage() {
     string username;
     string password;
     const int MAXPERCOBAAN = 5;
@@ -31,13 +30,10 @@ void adminLoginPage()
 
         bool apakahBenarCredentialnya = loginValidasi(username, password);
 
-        if (apakahBenarCredentialnya)
-        {
+        if (apakahBenarCredentialnya) {
             adminMenuPage();
             break;
-        }
-        else
-        {
+        } else {
             cout << "Username atau password salah!" << endl;
             cout << "Percobaan tersisa: " << MAXPERCOBAAN - i << endl;
             pauseFunc();
@@ -46,13 +42,11 @@ void adminLoginPage()
     }
 }
 
-bool loginValidasi(string username, string password)
-{
+bool loginValidasi(string username, string password) {
     return (username == USERNAME_ADMIN && password == PASSWORD_ADMIN);
 }
 
-void adminMenuPage()
-{
+void adminMenuPage() {
     int pilihan;
 
     do {
@@ -75,47 +69,46 @@ void adminMenuPage()
         bersihkanEnterBuffer();
 
         switch (pilihan) {
-            case 1:
-                tampilkanmenu();
-                pauseFunc();
-                break;
+        case 1:
+            tampilkanmenu();
+            pauseFunc();
+            break;
 
-            case 2:
-                ubahMenuPage();
-                break;
+        case 2:
+            ubahMenuPage();
+            break;
 
-            case 3:
-                tambahMenuPage();
-                break;
+        case 3:
+            tambahMenuPage();
+            break;
 
-            case 4:
-                hapusMenuPage();
-                break;
+        case 4:
+            hapusMenuPage();
+            break;
 
-            case 5:
-                aturStokMenu();
-                break;
+        case 5:
+            aturStokMenu();
+            break;
 
-            case 6:
-                tampilkanLaporanPenjualan();
-                break;
+        case 6:
+            tampilkanLaporanPenjualan();
+            break;
 
-            case 7:
-                clearScreen();
-                cout << "\nBerhasil keluar dari dashboard admin.\n";
-                break;
+        case 7:
+            clearScreen();
+            cout << "\nBerhasil keluar dari dashboard admin.\n";
+            break;
 
-            default:
-                cout << "\nPilihan tidak valid! Silakan pilih 1, 2, atau 3.\n";
-                pauseFunc();
-                break;
+        default:
+            cout << "\nPilihan tidak valid! Silakan pilih 1, 2, atau 3.\n";
+            pauseFunc();
+            break;
         }
 
     } while (pilihan != 7);
 }
 
-void ubahMenuPage()
-{
+void ubahMenuPage() {
     int id_menu = -1;
 
     tampilkanmenu();
@@ -153,7 +146,7 @@ void ubahMenuPage()
     if (!input.empty()) {
         try {
             dataBaru.stok = stoi(input);
-        } catch (...){
+        } catch (...) {
             cout << "Input stok tidak valid, tetap memakai nilai lama.\n";
         }
     }
@@ -177,8 +170,7 @@ void ubahMenuPage()
     }
 }
 
-bool ubahMenu(int id_menu, Menu data_baru)
-{
+bool ubahMenu(int id_menu, Menu data_baru) {
     if (id_menu >= 0 && id_menu < jumlah_menu) {
         listMenu[id_menu] = data_baru;
         return true;
@@ -187,8 +179,7 @@ bool ubahMenu(int id_menu, Menu data_baru)
     return false;
 }
 
-void tambahMenuPage()
-{
+void tambahMenuPage() {
     char mauLagi;
 
     while (true) {
@@ -198,7 +189,8 @@ void tambahMenuPage()
         garis('=', 60);
 
         if (jumlah_menu >= MAX_MENU) {
-            cout << "Kapasitas menu sudah penuh (Maksimal " << MAX_MENU << " menu)!\n";
+            cout << "Kapasitas menu sudah penuh (Maksimal " << MAX_MENU
+                 << " menu)!\n";
             pauseFunc();
             break;
         }
@@ -224,7 +216,8 @@ void tambahMenuPage()
         }
 
         if (sudahAda) {
-            cout << "\nMenu '" << menuBaru.nama_menu << "' sudah ada di daftar!\n";
+            cout << "\nMenu '" << menuBaru.nama_menu
+                 << "' sudah ada di daftar!\n";
             pauseFunc();
             continue;
         }
@@ -270,11 +263,12 @@ void tambahMenuPage()
             cin >> mauLagi;
             bersihkanEnterBuffer();
 
-            if (mauLagi == 'y' || mauLagi == 'Y' || mauLagi == 'n' || mauLagi == 'N')
-            {
+            if (mauLagi == 'y' || mauLagi == 'Y' || mauLagi == 'n' ||
+                mauLagi == 'N') {
                 break;
             }
-            cout << "Pilihan tidak valid! Ketik Y untuk ya atau N untuk keluar.\n";
+            cout << "Pilihan tidak valid! Ketik Y untuk ya atau N untuk "
+                    "keluar.\n";
         }
 
         if (mauLagi == 'n' || mauLagi == 'N') {
@@ -283,8 +277,7 @@ void tambahMenuPage()
     }
 }
 // ----------------- Hapus menu admin ----------------- //
-void hapusMenuPage()
-{
+void hapusMenuPage() {
     int pilihan;
     char konfirmasi;
 
@@ -300,8 +293,7 @@ void hapusMenuPage()
         return;
     }
 
-    cout << "\nHapus menu "
-         << listMenu[pilihan - 1].nama_menu << "? (Y/N): ";
+    cout << "\nHapus menu " << listMenu[pilihan - 1].nama_menu << "? (Y/N): ";
     cin >> konfirmasi;
     bersihkanEnterBuffer();
 
@@ -320,8 +312,7 @@ void hapusMenuPage()
     pauseFunc();
 }
 
-void aturStokMenu()
-{
+void aturStokMenu() {
     int pilihMenu;
     int stokBaru;
     char isAgain;
@@ -354,11 +345,13 @@ void aturStokMenu()
             cin >> isAgain;
             bersihkanEnterBuffer();
 
-            if (isAgain == 'y' || isAgain == 'Y' || isAgain == 'n' || isAgain == 'N') {
+            if (isAgain == 'y' || isAgain == 'Y' || isAgain == 'n' ||
+                isAgain == 'N') {
                 break;
             }
 
-            cout << "Pilihan tidak valid! Ketik Y untuk ya atau N untuk keluar.\n";
+            cout << "Pilihan tidak valid! Ketik Y untuk ya atau N untuk "
+                    "keluar.\n";
         }
 
         if (isAgain == 'n' || isAgain == 'N') {
@@ -367,8 +360,7 @@ void aturStokMenu()
     }
 }
 
-RingkasanPenjualan hitungLaporanPenjualan()
-{
+RingkasanPenjualan hitungLaporanPenjualan() {
     RingkasanPenjualan ringkasan;
 
     for (const auto &trx : daftarTransaksiAdmin) {
@@ -399,8 +391,7 @@ RingkasanPenjualan hitungLaporanPenjualan()
     return ringkasan;
 }
 
-void tampilkanLaporanPenjualan()
-{
+void tampilkanLaporanPenjualan() {
     clearScreen();
     garis('=', 52);
     cout << "             LAPORAN PENJUALAN\n";
@@ -415,22 +406,28 @@ void tampilkanLaporanPenjualan()
         return;
     }
 
-    cout << "Jumlah transaksi             : " << ringkasan.jumlahTransaksi << '\n';
-    cout << "Total nilai transaksi        : Rp" << ringkasan.totalNilaiTransaksi << '\n';
+    cout << "Jumlah transaksi             : " << ringkasan.jumlahTransaksi
+         << '\n';
+    cout << "Total nilai transaksi        : Rp" << ringkasan.totalNilaiTransaksi
+         << '\n';
     cout << "Rata-rata per transaksi      : Rp"
          << ringkasan.totalNilaiTransaksi / ringkasan.jumlahTransaksi << '\n';
-    cout << "Omzet transaksi lunas        : Rp" << ringkasan.omzetLunas
-         << " (" << ringkasan.transaksiLunas << " transaksi)\n";
-    cout << "Nilai menunggu konfirmasi    : Rp" << ringkasan.nilaiMenungguKonfirmasi
-         << " (" << ringkasan.transaksiMenungguKonfirmasi << " transaksi)\n";
+    cout << "Omzet transaksi lunas        : Rp" << ringkasan.omzetLunas << " ("
+         << ringkasan.transaksiLunas << " transaksi)\n";
+    cout << "Nilai menunggu konfirmasi    : Rp"
+         << ringkasan.nilaiMenungguKonfirmasi << " ("
+         << ringkasan.transaksiMenungguKonfirmasi << " transaksi)\n";
     garis('-', 52);
-    cout << "Dine In                      : " << ringkasan.dineIn << " transaksi\n";
-    cout << "Take Away                    : " << ringkasan.takeAway << " transaksi\n";
-    cout << "Pembayaran QRIS              : " << ringkasan.pembayaranQRIS << " transaksi\n";
-    cout << "Pembayaran Tunai             : " << ringkasan.pembayaranTunai << " transaksi\n";
+    cout << "Dine In                      : " << ringkasan.dineIn
+         << " transaksi\n";
+    cout << "Take Away                    : " << ringkasan.takeAway
+         << " transaksi\n";
+    cout << "Pembayaran QRIS              : " << ringkasan.pembayaranQRIS
+         << " transaksi\n";
+    cout << "Pembayaran Tunai             : " << ringkasan.pembayaranTunai
+         << " transaksi\n";
     garis('=', 52);
     pauseFunc();
 }
-
 
 // ----------------- Akhir Khusus Kode Admin ----------------- //
