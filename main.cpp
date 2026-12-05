@@ -371,20 +371,6 @@ void tampilkanLaporanPenjualan()
     pauseFunc();
 }
 
-// fuckinnn hellll kurangi stokkk
-
-void kurangiStok(int jumlahItem)
-{
-    for (int i = 0; i < jumlahItem; i++)
-    {
-        for (int j = 0; j < jumlah_menu; j++)
-        {
-        }
-    }
-}
-// fuckinnn hellll kurangi stokkk
-/////////// fucking bitch ass up
-
 void menuUtama()
 {
     int pilihan;
