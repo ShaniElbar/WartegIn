@@ -88,6 +88,17 @@ const string USERNAME_ADMIN = "admin";
 const string PASSWORD_ADMIN = "password123";
 const int MAX_MENU = 100;
 
+// payment available
+const string QRIS = "QRIS";
+const string TUNAI = "Tunai";
+
+// status transaksi
+const string LUNAS = "Lunas";
+const string MENUNGGU_KONFIRMASI = "Menunggu Konfirmasi"; // Pending
+
+// jenis layanan
+const string DINE_IN = "Dine In"; // makan di tempat
+const string TAKE_AWAY = "Take Away";
 
 vector<Transaksi> daftarTransaksiAdmin;
 int urutanAntrean = 0;
@@ -239,7 +250,7 @@ void detailPesanan(int jumlahItem, int totalHarga, int pilihan)
     Transaksi trx;
     urutanAntrean++;
     trx.no_antrean = NoAntrean(urutanAntrean);
-    trx.jenisLayanan = pilihan == 1 ? "Dine In" : "Take Away";
+    trx.jenisLayanan = pilihan == 1 ? DINE_IN : TAKE_AWAY;
     trx.jumlahItem = jumlahItem;
     trx.totalHarga = totalHarga;
     trx.totalBayar = totalHarga;
@@ -259,13 +270,13 @@ void detailPesanan(int jumlahItem, int totalHarga, int pilihan)
 
         if (metode == 1)
         {
-            trx.metodeBayar = "QRIS";
-            trx.statusBayar = "Lunas";
+            trx.metodeBayar = QRIS;
+            trx.statusBayar = LUNAS;
         }
         else if (metode == 2)
         {
-            trx.metodeBayar = "Tunai";
-            trx.statusBayar = "Menunggu Konfirmasi";
+            trx.metodeBayar = TUNAI;
+            trx.statusBayar = MENUNGGU_KONFIRMASI;
         }
         else if (metode == 3)
         {
@@ -293,12 +304,12 @@ RingkasanPenjualan hitungLaporanPenjualan()
         ringkasan.jumlahTransaksi++;
         ringkasan.totalNilaiTransaksi += trx.totalBayar;
 
-        if (trx.statusBayar == "Lunas")
+        if (trx.statusBayar == LUNAS)
         {
             ringkasan.transaksiLunas++;
             ringkasan.omzetLunas += trx.totalBayar;
         }
-        else if (trx.statusBayar == "Menunggu Konfirmasi")
+        else if (trx.statusBayar == MENUNGGU_KONFIRMASI)
         {
             ringkasan.transaksiMenungguKonfirmasi++;
             ringkasan.nilaiMenungguKonfirmasi += trx.totalBayar;
@@ -313,11 +324,11 @@ RingkasanPenjualan hitungLaporanPenjualan()
             ringkasan.takeAway++;
         }
 
-        if (trx.metodeBayar == "QRIS")
+        if (trx.metodeBayar == QRIS)
         {
             ringkasan.pembayaranQRIS++;
         }
-        else if (trx.metodeBayar == "Tunai")
+        else if (trx.metodeBayar == TUNAI)
         {
             ringkasan.pembayaranTunai++;
         }
@@ -699,18 +710,18 @@ void adminMenuPage()
             hapusMenuPage();
             break;
 
-            case 5:
-                aturStokMenu();
-                break;
+        case 5:
+            aturStokMenu();
+            break;
 
-            case 6:
-                tampilkanLaporanPenjualan();
-                break;
-            
-            case 7:
-                clearScreen();
-                cout << "\nBerhasil keluar dari dashboard admin.\n";
-                break;
+        case 6:
+            tampilkanLaporanPenjualan();
+            break;
+        
+        case 7:
+            clearScreen();
+            cout << "\nBerhasil keluar dari dashboard admin.\n";
+            break;
 
         default:
             cout << "\nPilihan tidak valid! Silakan pilih 1, 2, atau 3.\n";
