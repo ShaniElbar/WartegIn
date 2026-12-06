@@ -133,10 +133,10 @@ void menuawal()
     {
         clearScreen();
 
-        garis('=', 60); //====================================
+        garis('=', 60); 
         cout << "             WARTEG IN\n";
         cout << "        SISTEM PEMESANAN MAKANAN\n";
-        garis('=', 60); //====================================
+        garis('=', 60); 
         cout << "  1. Customer (Pemesanan)\n";
         cout << "  2. Admin\n";
         cout << "  3. Keluar\n";
@@ -203,7 +203,7 @@ void menuUtama()
             pauseFunc();
         }
 
-    } while (pilihan == 1 && pilihan == 2);
+    } while (pilihan != 1 && pilihan != 2);
 }
 
 // Fungsi tampilan daftar menu
