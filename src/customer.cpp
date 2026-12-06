@@ -194,7 +194,6 @@ void histori() {
             cout << left << setw(10) << "Jumlah: " << d.jumlahItem << endl;
             cout << left << setw(10) << "Total: " << d.totalBayar << endl;
             garis('=', 50);
-            pauseFunc();
         }
     }
 
