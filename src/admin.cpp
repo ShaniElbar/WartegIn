@@ -61,7 +61,7 @@ void adminMenuPage() {
         cout << "  3. Tambah Menu\n";
         cout << "  4. Hapus Menu\n";
         cout << "  5. Atur Stok Menu\n";
-        cout << "  6. History Pemesanan\n";
+        cout << "  6. Konfirmasi Pembayaran\n";
         cout << "  7. History Pemesanan\n";
         cout << "  8. Laporan Penjualan\n";
         cout << "  9. Keluar\n";
