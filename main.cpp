@@ -579,13 +579,21 @@ void adminLoginPage()
         garis('=', 52);
         cout << "\t\tAdmin Page Login" << endl;
         garis('=', 52);
+        cout << "Ketik 0 untuk membatalkan login.\n";
         cout << "Masukan Username : ";
         cin >> username;
         bersihkanEnterBuffer();
         cout << "Masukan Password : ";
         password = inputPassword();
         cout << "\n";
-
+  
+        // Membatalkan login melalui username
+        if (username == "0")
+        {
+            cout << "\nLogin dibatalkan. Kembali ke menu awal.\n";
+            pauseFunc();
+            return;
+        }
         bool apakahBenarCredentialnya = loginValidasi(username, password);
 
         if (apakahBenarCredentialnya)
