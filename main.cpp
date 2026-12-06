@@ -251,16 +251,6 @@ string NoAntrean(int urutan)
     }
 }
 
-void prosesBayar(
-    vector<ItemPesanan> keranjang,
-    int totalBayar,
-    const string &jenisLayanan,
-    vector<Transaksi> &daftarTransaksiAdmin,
-    int &counterAntrean)
-{
-    Transaksi trx;
-}
-
 void rincian(Transaksi trx, int jumlahItem, int total, Keranjang listKeranjang[])
 {
     clearScreen();
