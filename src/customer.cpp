@@ -12,6 +12,29 @@ using namespace std;
 
 // ------------- Khusus Kode Customer --------------- //
 
+// Fungsi tampilan daftar menu
+void tampilkanmenu() {
+    clearScreen(); // Menggunakan clearScreen() agar konsisten dengan utils.h
+
+    garis('=', 53);
+    cout << "                DAFTAR MENU WARTEGIN\n";
+    garis('=', 53);
+    cout << "No\tNama Menu\t\tHarga\t\tStok\n";
+    garis('-', 53);
+
+    for (int i = 0; i < jumlah_menu; i++) {
+        cout << i + 1 << "\t" << listMenu[i].nama_menu << "\t\t"
+             << "Rp" << listMenu[i].harga << "\t\t";
+
+        if (listMenu[i].stok > 0) {
+            cout << listMenu[i].stok << endl;
+        } else {
+            cout << "Habis" << endl;
+        }
+    }
+    garis('=', 53);
+}
+
 // Fitur no 3
 string NoAntrean(int urutan) {
     if (urutan < 10) {
