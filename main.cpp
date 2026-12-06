@@ -172,8 +172,6 @@ void menuawal()
 
 // ------------- Khusus Kode Customer --------------- //
 
-// Fitur no 3
-
 void menuUtama()
 {
     int pilihan;
@@ -197,7 +195,7 @@ void menuUtama()
         }
         else if (pilihan == 2)
         {
-            cout << "\nKembali ke menu awal.\n";
+           menuawal();
         }
         else
         {
@@ -205,7 +203,7 @@ void menuUtama()
             pauseFunc();
         }
 
-    } while (pilihan != 2);
+    } while (pilihan == 1 && pilihan == 2);
 }
 
 // Fungsi tampilan daftar menu
