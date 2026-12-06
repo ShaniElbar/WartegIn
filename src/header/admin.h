@@ -11,5 +11,7 @@ void adminMenuPage();
 void tambahMenuPage();
 void hapusMenuPage();
 void aturStokMenu();
+void histori();
+void konfirmasiPembayaranPage();
 RingkasanPenjualan hitungLaporanPenjualan();
 void tampilkanLaporanPenjualan();

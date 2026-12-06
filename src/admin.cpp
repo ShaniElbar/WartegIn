@@ -61,8 +61,10 @@ void adminMenuPage() {
         cout << "  3. Tambah Menu\n";
         cout << "  4. Hapus Menu\n";
         cout << "  5. Atur Stok Menu\n";
-        cout << "  6. Laporan Penjualan\n";
-        cout << "  7. Keluar\n";
+        cout << "  6. History Pemesanan\n";
+        cout << "  7. History Pemesanan\n";
+        cout << "  8. Laporan Penjualan\n";
+        cout << "  9. Keluar\n";
         garis('=', 60); //------------------------------------
         cout << "  Pilih menu: ";
         cin >> pilihan;
@@ -91,10 +93,18 @@ void adminMenuPage() {
             break;
 
         case 6:
-            tampilkanLaporanPenjualan();
+            konfirmasiPembayaranPage();
             break;
 
         case 7:
+            histori();
+            break;
+
+        case 8:
+            tampilkanLaporanPenjualan();
+            break;
+
+        case 9:
             clearScreen();
             cout << "\nBerhasil keluar dari dashboard admin.\n";
             break;
@@ -105,7 +115,7 @@ void adminMenuPage() {
             break;
         }
 
-    } while (pilihan != 7);
+    } while (pilihan != 9);
 }
 
 void ubahMenuPage() {
@@ -428,6 +438,161 @@ void tampilkanLaporanPenjualan() {
          << " transaksi\n";
     garis('=', 52);
     pauseFunc();
+}
+
+void histori() {
+    while (true) {
+    
+    clearScreen();
+    int nomer = 1;
+    string pilihan;
+    int pilihanHistory;
+    char isBack;
+    garis('=', 40);
+    cout << "           MENU HISTORI\n";
+    garis('-', 40);
+
+    if (daftarTransaksiAdmin.empty()) {
+        cout << "Tidak Ada Data Transaksi\n";
+        garis('-', 40);
+
+        cout << "Input q Untuk keluar : ";
+        getline(cin, pilihan);
+
+        if(pilihan == "q" || pilihan == "Q"){
+            break;
+        } 
+
+    } else {
+        
+        for (const auto &trx : daftarTransaksiAdmin) {
+            cout << nomer++ << ". ";
+            cout << trx.no_antrean << "   |   " << trx.atasNama << endl;
+        }
+
+        cout << "Input q Untuk keluar" << endl;
+        garis('-', 40);
+
+        cout << "Pilih No: ";
+        getline(cin, pilihan);
+
+        if(pilihan == "q" || pilihan == "Q"){
+            break;
+        } else {
+            pilihanHistory = stoi(pilihan);
+
+            if (pilihanHistory >= 1 && pilihanHistory <= daftarTransaksiAdmin.size()) {
+            clearScreen();
+            const auto &d = daftarTransaksiAdmin[pilihanHistory - 1];
+            garis('=', 50);
+            cout << "               " << "No Antrean :" << d.no_antrean << endl;
+            garis('=', 50);
+            cout << "Nama Pemesan: " << d.atasNama << endl;
+            cout << "Layanan     : " << d.jenisLayanan << endl;
+            cout << "Status      : " << d.statusBayar << endl;
+            cout << "Jumlah      : " << d.jumlahItem << endl;
+            cout << "Total       : " << d.totalBayar << endl;
+            garis('=', 50);
+
+            pauseFunc();
+        }
+        }
+
+    }   
+    }
+
+}
+
+void konfirmasiPembayaranPage() {
+    while (true) {
+        clearScreen();
+        garis('=', 60);
+        cout << "              KONFIRMASI PEMBAYARAN TUNAI\n";
+        garis('=', 60);
+
+     
+        vector<int> indeksPending;
+        for (int i = 0; i < static_cast<int>(daftarTransaksiAdmin.size()); i++) {
+            if (daftarTransaksiAdmin[i].statusBayar == MENUNGGU_KONFIRMASI) {
+                indeksPending.push_back(i);
+            }
+        }
+
+
+        if (indeksPending.empty()) {
+            cout << "Tidak ada transaksi yang menunggu konfirmasi pembayaran.\n";
+            garis('=', 60);
+            pauseFunc();
+            break;
+        }
+
+        for (int i = 0; i < static_cast<int>(indeksPending.size()); i++) {
+            const Transaksi &trx = daftarTransaksiAdmin[indeksPending[i]];
+            cout << i + 1 << ". "
+                 << trx.no_antrean << " | "
+                 << trx.atasNama << " | "
+                 << "Rp" << trx.totalBayar << " | "
+                 << trx.statusBayar << '\n';
+        }
+        garis('-', 60);
+        cout << "Ketik q untuk kembali\n";
+        cout << "Pilih nomor transaksi: ";
+
+        string input;
+        getline(cin, input);
+        if (input == "q" || input == "Q") {
+            break;
+        }
+
+
+        int pilihan;
+        try {
+            pilihan = stoi(input);
+        } catch (...) {
+            cout << "\nInput tidak valid!\n";
+            pauseFunc();
+            continue;
+        }
+
+        if (pilihan < 1 || pilihan > static_cast<int>(indeksPending.size())) {
+            cout << "\nNomor transaksi tidak ditemukan!\n";
+            pauseFunc();
+            continue;
+        }
+
+        // 5. Ambil reference (&) ke data asli di daftarTransaksiAdmin
+        int idxAsli = indeksPending[pilihan - 1];
+        Transaksi &trx = daftarTransaksiAdmin[idxAsli];
+
+
+        cout << "\nTotal tagihan (" << trx.no_antrean << " - " << trx.atasNama
+             << "): Rp" << trx.totalBayar << '\n';
+        cout << "Masukkan nominal uang tunai: Rp";
+
+        string inputUang;
+        getline(cin, inputUang);
+        int uangDiterima;
+        try {
+            uangDiterima = stoi(inputUang);
+        } catch (...) {
+            cout << "\nNominal uang harus berupa angka!\n";
+            pauseFunc();
+            continue;
+        }
+
+        if (uangDiterima < trx.totalBayar) {
+            cout << "\nUang tunai kurang! Pembayaran belum dapat dikonfirmasi.\n";
+            pauseFunc();
+            continue;
+        }
+
+        int kembalian = uangDiterima - trx.totalBayar;
+        trx.statusBayar = LUNAS; // Mengubah status asli di daftarTransaksiAdmin!
+
+        cout << "\nPembayaran berhasil dikonfirmasi (LUNAS)!\n";
+        cout << "Kembalian: Rp" << kembalian << '\n';
+        pauseFunc();
+    }
 }
 
 // ----------------- Akhir Khusus Kode Admin ----------------- //
