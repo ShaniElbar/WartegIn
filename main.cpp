@@ -123,6 +123,57 @@ int jumlah_menu = 13;
 Keranjang listKeranjang[100]; // Diberi kapasitas 100 agar tidak error compile
 
 
+
+// tampilan menu wartegin
+void menuawal()
+{
+    int pilihan;
+
+    do
+    {
+        clearScreen();
+
+        garis('=', 60); //====================================
+        cout << "             WARTEG IN\n";
+        cout << "        SISTEM PEMESANAN MAKANAN\n";
+        garis('=', 60); //====================================
+        cout << "  1. Customer (Pemesanan)\n";
+        cout << "  2. Admin\n";
+        cout << "  3. Keluar\n";
+        garis('=', 60);
+        cout << "  Pilih menu: ";
+        cin >> pilihan;
+        bersihkanEnterBuffer();
+
+        switch (pilihan)
+        {
+        case 1:
+            menuUtama();
+            break;
+
+        case 2:
+            adminLoginPage();
+            break;
+
+        case 3:
+            clearScreen();
+            cout << "\nTerima kasih telah menggunakan Warteg In.\n";
+            break;
+
+        default:
+            cout << "\nPilihan tidak valid! Silakan pilih 1, 2, atau 3.\n";
+            pauseFunc();
+            break;
+        }
+
+    } while (pilihan != 3);
+}
+
+
+// ------------- Khusus Kode Customer --------------- //
+
+// Fitur no 3
+
 void menuUtama()
 {
     int pilihan;
@@ -157,7 +208,6 @@ void menuUtama()
     } while (pilihan != 2);
 }
 
-
 // Fungsi tampilan daftar menu
 void tampilkanmenu()
 {
@@ -186,11 +236,6 @@ void tampilkanmenu()
     }
     garis('=', 53);
 }
-
-// ------------- Khusus Kode Customer --------------- //
-
-// Fitur no 3
-/////////// fucking bitch ass up
 
 string NoAntrean(int urutan)
 {
@@ -515,50 +560,6 @@ void prosesPesan()
     pauseFunc();
     detailPesanan(jumlahItem, totalHarga, pilihLayanan());
 }
-// tampilan menu wartegin
-void menuawal()
-{
-    int pilihan;
-
-    do
-    {
-        clearScreen();
-
-        garis('=', 60); //====================================
-        cout << "             WARTEG IN\n";
-        cout << "        SISTEM PEMESANAN MAKANAN\n";
-        garis('=', 60); //====================================
-        cout << "  1. Customer (Pemesanan)\n";
-        cout << "  2. Admin\n";
-        cout << "  3. Keluar\n";
-        garis('=', 60);
-        cout << "  Pilih menu: ";
-        cin >> pilihan;
-        bersihkanEnterBuffer();
-
-        switch (pilihan)
-        {
-        case 1:
-            menuUtama();
-            break;
-
-        case 2:
-            adminLoginPage();
-            break;
-
-        case 3:
-            clearScreen();
-            cout << "\nTerima kasih telah menggunakan Warteg In.\n";
-            break;
-
-        default:
-            cout << "\nPilihan tidak valid! Silakan pilih 1, 2, atau 3.\n";
-            pauseFunc();
-            break;
-        }
-
-    } while (pilihan != 3);
-}
 
 // ------------- Akhir Khusus Kode Pelanggan -------------- //
 
@@ -674,7 +675,7 @@ void adminMenuPage()
             break;
         }
 
-    } while (pilihan != 7);
+    } while (pilihan != 8);
 }
 
 void ubahMenuPage()
