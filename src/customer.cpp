@@ -53,6 +53,7 @@ void rincian(Transaksi trx, int jumlahItem, int total,
 
     cout << "Jumlah: " << trx.jumlahItem << '\n';
     cout << "Total Bayar : " << total << '\n';
+    garis('=', 40);
 
     pauseFunc();
 }
