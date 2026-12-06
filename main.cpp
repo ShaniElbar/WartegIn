@@ -122,6 +122,42 @@ int jumlah_menu = 13;
 
 Keranjang listKeranjang[100]; // Diberi kapasitas 100 agar tidak error compile
 
+
+void menuUtama()
+{
+    int pilihan;
+
+    do
+    {
+        clearScreen(); // Bersihkan layar setiap tampilkan Menu Customer
+        garis('=', 60);
+        cout << "                       MENU CUSTOMER\n";
+        garis('=', 60);
+        cout << "  1. Lihat Menu dan Mulai Pemesanan\n";
+        cout << "  2. Kembali ke Menu Awal\n";
+        garis('-', 60);
+        cout << "  Pilih menu: ";
+        cin >> pilihan;
+        bersihkanEnterBuffer();
+
+        if (pilihan == 1)
+        {
+            prosesPesan();
+        }
+        else if (pilihan == 2)
+        {
+            cout << "\nKembali ke menu awal.\n";
+        }
+        else
+        {
+            cout << "\nPilihan tidak valid!\n";
+            pauseFunc();
+        }
+
+    } while (pilihan != 2);
+}
+
+
 // Fungsi tampilan daftar menu
 void tampilkanmenu()
 {
@@ -371,90 +407,8 @@ void tampilkanLaporanPenjualan()
     pauseFunc();
 }
 
-void menuUtama()
-{
-    int pilihan;
 
-    do
-    {
-        clearScreen(); // Bersihkan layar setiap tampilkan Menu Customer
-        garis('=', 60);
-        cout << "                       MENU CUSTOMER\n";
-        garis('=', 60);
-        cout << "  1. Lihat Menu dan Mulai Pemesanan\n";
-        cout << "  2. Kembali ke Menu Awal\n";
-        cout << "  3. Histori Pemesanan\n";
-        garis('-', 60);
-        cout << "  Pilih menu: ";
-        cin >> pilihan;
-        bersihkanEnterBuffer();
 
-        if (pilihan == 1)
-        {
-            prosesPesan();
-        }
-        else if (pilihan == 2)
-        {
-            cout << "\nKembali ke menu awal.\n";
-        }
-        else if (pilihan == 3)
-        {
-            histori();
-        }
-        else
-        {
-            cout << "\nPilihan tidak valid!\n";
-            pauseFunc();
-        }
-
-    } while (pilihan != 2);
-}
-
-void histori()
-{
-    clearScreen();
-    int nomer = 1;
-    int pilihan;
-    garis('=', 40);
-    cout << "           MENU HISTORI\n";
-    garis('-', 40);
-
-    if (daftarTransaksiAdmin.empty())
-    {
-        cout << "Tidak Ada Data Transaksi\n";
-    }
-    else
-    {
-        for (const auto &trx : daftarTransaksiAdmin)
-        {
-            cout << nomer++ << ". ";
-            cout << trx.no_antrean << endl;
-        }
-
-        cout << "Pilih No: ";
-        cin >> pilihan;
-        bersihkanEnterBuffer();
-
-        if (pilihan >= 1 && pilihan <= daftarTransaksiAdmin.size())
-        {
-            clearScreen();
-            const auto &d = daftarTransaksiAdmin[pilihan - 1];
-            garis('=', 50);
-            cout << "               " << "No Antrean :" << d.no_antrean << endl;
-            garis('=', 50);
-            cout << left << setw(10) << "Layanan: " << d.jenisLayanan << endl;
-            cout << left << setw(10) << "Status: " << d.statusBayar << endl;
-            cout << left << setw(10) << "Jumlah: " << d.jumlahItem << endl;
-            cout << left << setw(10) << "Total: " << d.totalBayar << endl;
-            garis('=', 50);
-            pauseFunc();
-        }
-    }
-
-    garis('-', 40);
-
-    pauseFunc();
-}
 
 void prosesPesan()
 {
@@ -671,7 +625,8 @@ void adminMenuPage()
         cout << "  4. Hapus Menu\n";
         cout << "  5. Atur Stok Menu\n";
         cout << "  6. Laporan Penjualan\n";
-        cout << "  7. Keluar\n";
+        cout << "  7. Histori Penjualan\n";
+        cout << "  8. Keluar\n";
         garis('=', 60); //------------------------------------
         cout << "  Pilih menu: ";
         cin >> pilihan;
@@ -705,6 +660,10 @@ void adminMenuPage()
             break;
 
         case 7:
+            histori();
+            break;
+
+        case 8:
             clearScreen();
             cout << "\nBerhasil keluar dari dashboard admin.\n";
             break;
@@ -804,6 +763,53 @@ bool ubahMenu(int id_menu, Menu data_baru)
 
     return false;
 }
+
+void histori()
+{
+    clearScreen();
+    int nomer = 1;
+    int pilihan;
+    garis('=', 40);
+    cout << "           MENU HISTORI\n";
+    garis('-', 40);
+
+    if (daftarTransaksiAdmin.empty())
+    {
+        cout << "Tidak Ada Data Transaksi\n";
+    }
+    else
+    {
+        for (const auto &trx : daftarTransaksiAdmin)
+        {
+            cout << nomer++ << ". ";
+            cout << trx.no_antrean << endl;
+        }
+
+        cout << "Pilih No: ";
+        cin >> pilihan;
+        bersihkanEnterBuffer();
+
+        if (pilihan >= 1 && pilihan <= daftarTransaksiAdmin.size())
+        {
+            clearScreen();
+            const auto &d = daftarTransaksiAdmin[pilihan - 1];
+            garis('=', 50);
+            cout << "               " << "No Antrean :" << d.no_antrean << endl;
+            garis('=', 50);
+            cout << left << setw(10) << "Layanan: " << d.jenisLayanan << endl;
+            cout << left << setw(10) << "Status: " << d.statusBayar << endl;
+            cout << left << setw(10) << "Jumlah: " << d.jumlahItem << endl;
+            cout << left << setw(10) << "Total: " << d.totalBayar << endl;
+            garis('=', 50);
+            pauseFunc();
+        }
+    }
+
+    garis('-', 40);
+
+    pauseFunc();
+}
+
 
 void tambahMenuPage()
 {
