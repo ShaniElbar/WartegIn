@@ -1,12 +1,11 @@
 #include "header/customer.h"
+#include "header/admin.h"
+#include "header/app_data.h"
+#include "header/utils.h"
 #include <iomanip>
 #include <iostream>
 #include <string>
 #include <vector>
-
-#include "header/admin.h"
-#include "header/app_data.h"
-#include "header/utils.h"
 
 using namespace std;
 
@@ -44,12 +43,6 @@ string NoAntrean(int urutan) {
     } else {
         return "A-" + to_string(urutan);
     }
-}
-
-void prosesBayar(vector<ItemPesanan> keranjang, int totalBayar,
-                 const string &jenisLayanan,
-                 vector<Transaksi> &daftarTransaksiAdmin, int &counterAntrean) {
-    Transaksi trx;
 }
 
 void rincian(Transaksi trx, int jumlahItem, int total,
@@ -110,7 +103,8 @@ int pilihLayanan() {
     return pilihan;
 }
 
-void detailPesanan(int jumlahItem, int totalHarga, int pilihan, string atasNama) {
+void detailPesanan(int jumlahItem, int totalHarga, int pilihan,
+    string atasNama) {
     int metode;
     Transaksi trx;
     urutanAntrean++;
@@ -153,13 +147,6 @@ void detailPesanan(int jumlahItem, int totalHarga, int pilihan, string atasNama)
     rincian(trx, jumlahItem, totalHarga, listKeranjang);
 }
 
-void kurangiStok(int jumlahItem) {
-    for (int i = 0; i < jumlahItem; i++) {
-        for (int j = 0; j < jumlah_menu; j++) {
-        }
-    }
-}
-
 void menuUtama() {
     int pilihan;
 
@@ -187,8 +174,6 @@ void menuUtama() {
     } while (pilihan != 2);
 }
 
-
-
 void prosesPesan() {
     int pilihanMenu, porsi;
     int jumlahItem = 0;
@@ -197,9 +182,27 @@ void prosesPesan() {
     char tambah = 'Y';
 
     clearScreen();
+    cout << "Ketik nama lalu Enter, atau ESC jika ingin keluar\n";
     cout << "Atas Nama Pesanan : ";
     getline(cin, atasNama);
+    cout << "\nLanjutkan sebagai " << atasNama << "?";
+    cout << " (Enter = Ya / ESC = Keluar)";
 
+    while (true)
+    {
+        int tombol = _getch();
+
+        if (tombol == 27) { //esc
+            cout << endl;
+            return;
+        }
+
+        if (tombol == 13) { //enter
+            cout << endl;
+        break;
+        }
+    }
+    
     do {
         tampilkanmenu();
 
@@ -238,9 +241,7 @@ void prosesPesan() {
             continue;
         }
 
-        //kasih nama pelanggan 
-
-
+        // kasih nama pelanggan
 
         // Simpan pesanan
         listKeranjang[jumlahItem].nama_menu =
