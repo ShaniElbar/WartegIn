@@ -1,8 +1,8 @@
 CMakeFiles/WartegIn.dir/src/customer.cpp.obj: \
- C:\Users\Raditya\Downloads\WartegIn\src\customer.cpp \
- C:\Users\Raditya\Downloads\WartegIn\src\header/customer.h \
- C:\Users\Raditya\Downloads\WartegIn\src\header/app_data.h \
- C:\Users\Raditya\Downloads\WartegIn\src\header/models.h \
+ C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\customer.cpp \
+ C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\header/customer.h \
+ C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\header/app_data.h \
+ C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\header/models.h \
  C:/msys64/ucrt64/include/c++/16.1.0/string \
  C:/msys64/ucrt64/include/c++/16.1.0/bits/requires_hosted.h \
  C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/c++config.h \
@@ -101,8 +101,8 @@ CMakeFiles/WartegIn.dir/src/customer.cpp.obj: \
  C:/msys64/ucrt64/include/c++/16.1.0/bits/vector.tcc \
  C:/msys64/ucrt64/include/conio.h \
  C:/msys64/ucrt64/include/sec_api/conio_s.h \
- C:\Users\Raditya\Downloads\WartegIn\src\header/admin.h \
- C:\Users\Raditya\Downloads\WartegIn\src\header/utils.h \
+ C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\header/admin.h \
+ C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\header/utils.h \
  C:/msys64/ucrt64/include/c++/16.1.0/iomanip \
  C:/msys64/ucrt64/include/c++/16.1.0/bits/ios_base.h \
  C:/msys64/ucrt64/include/c++/16.1.0/ext/atomicity.h \

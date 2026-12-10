@@ -1,6 +1,6 @@
 CMakeFiles/WartegIn.dir/src/utils/utils.cpp.obj: \
- C:\Users\Raditya\Downloads\WartegIn\src\utils\utils.cpp \
- C:/Users/Raditya/Downloads/WartegIn/src/header/utils.h \
+ C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\utils\utils.cpp \
+ C:/Users/kppda/OneDrive/Pictures/UAS/WartegIn/src/header/utils.h \
  C:/msys64/ucrt64/include/c++/16.1.0/string \
  C:/msys64/ucrt64/include/c++/16.1.0/bits/requires_hosted.h \
  C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/c++config.h \

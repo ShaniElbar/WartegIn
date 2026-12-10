@@ -1,3 +1,3 @@
-C:/Users/Raditya/Downloads/WartegIn/build/CMakeFiles/WartegIn.dir
-C:/Users/Raditya/Downloads/WartegIn/build/CMakeFiles/edit_cache.dir
-C:/Users/Raditya/Downloads/WartegIn/build/CMakeFiles/rebuild_cache.dir
+C:/Users/kppda/OneDrive/Pictures/UAS/WartegIn/build/CMakeFiles/WartegIn.dir
+C:/Users/kppda/OneDrive/Pictures/UAS/WartegIn/build/CMakeFiles/edit_cache.dir
+C:/Users/kppda/OneDrive/Pictures/UAS/WartegIn/build/CMakeFiles/rebuild_cache.dir
