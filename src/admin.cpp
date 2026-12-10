@@ -447,7 +447,6 @@ void histori() {
     int nomer = 1;
     string pilihan;
     int pilihanHistory;
-    char isBack;
     garis('=', 40);
     cout << "           MENU HISTORI\n";
     garis('-', 40);

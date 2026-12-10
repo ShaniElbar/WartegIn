@@ -9,7 +9,7 @@ struct Menu {
 };
 
 struct Keranjang {
-    std::string nama_menu;
+    std::string nama_menu_keranjang;
     int porsi;
     int harga_menu;
     std::string atasNama;
@@ -25,7 +25,7 @@ struct ItemPesanan {
 
 struct Transaksi {
     std::string no_antrean;
-    std::string atasNama;
+    std::string atasNama;   
     std::string jenisLayanan;
     int jumlahItem;
     int totalHarga;

@@ -11,29 +11,6 @@ using namespace std;
 
 // ------------- Khusus Kode Customer --------------- //
 
-// Fungsi tampilan daftar menu
-void tampilkanmenu() {
-    clearScreen(); // Menggunakan clearScreen() agar konsisten dengan utils.h
-
-    garis('=', 53);
-    cout << "                DAFTAR MENU WARTEGIN\n";
-    garis('=', 53);
-    cout << "No\tNama Menu\t\tHarga\t\tStok\n";
-    garis('-', 53);
-
-    for (int i = 0; i < jumlah_menu; i++) {
-        cout << i + 1 << "\t" << listMenu[i].nama_menu << "\t\t"
-             << "Rp" << listMenu[i].harga << "\t\t";
-
-        if (listMenu[i].stok > 0) {
-            cout << listMenu[i].stok << endl;
-        } else {
-            cout << "Habis" << endl;
-        }
-    }
-    garis('=', 53);
-}
-
 // Fitur no 3
 string NoAntrean(int urutan) {
     if (urutan < 10) {
@@ -60,9 +37,9 @@ void rincian(Transaksi trx, int jumlahItem, int total,
 
     for (int i = 0; i < jumlahItem; i++) {
         cout << left << setw(4) << to_string(i + 1) + "." << setw(20)
-             << listKeranjang[i].nama_menu << right << setw(10)
-             << listKeranjang[i].harga_menu << setw(8) << listKeranjang[i].porsi
-             << endl;
+        << listKeranjang[i].nama_menu_keranjang << right << setw(10)
+        << listKeranjang[i].harga_menu << setw(8) << listKeranjang[i].porsi
+        << endl;
     }
 
     garis('-', 40);
@@ -103,15 +80,13 @@ int pilihLayanan() {
     return pilihan;
 }
 
-void detailPesanan(int jumlahItem, int totalHarga, int pilihan,
-    string atasNama) {
+void detailPesanan(int jumlahItem, int totalHarga, int pilihan, string atasNama) {
     int metode;
     Transaksi trx;
     urutanAntrean++;
     trx.no_antrean = NoAntrean(urutanAntrean);
     trx.jenisLayanan = pilihan == 1 ? DINE_IN : TAKE_AWAY;
     trx.jumlahItem = jumlahItem;
-    trx.totalHarga = totalHarga;
     trx.totalBayar = totalHarga;
     trx.atasNama = atasNama;
 
@@ -165,13 +140,13 @@ void menuUtama() {
         if (pilihan == 1) {
             prosesPesan();
         } else if (pilihan == 2) {
-            cout << "\nKembali ke menu awal.\n";
+            menuawal();
         } else {
             cout << "\nPilihan tidak valid!\n";
             pauseFunc();
         }
 
-    } while (pilihan != 2);
+    } while (pilihan != 2 && pilihan != 1);
 }
 
 void prosesPesan() {
@@ -181,28 +156,42 @@ void prosesPesan() {
     string atasNama;
     char tambah = 'Y';
 
-    clearScreen();
-    cout << "Ketik nama lalu Enter, atau ESC jika ingin keluar\n";
-    cout << "Atas Nama Pesanan : ";
-    getline(cin, atasNama);
-    cout << "\nLanjutkan sebagai " << atasNama << "?";
-    cout << " (Enter = Ya / ESC = Keluar)";
+    // Masukan Nama
+    while (true) {
+        clearScreen();
+        cout << "Ketik nama lalu Enter, atau ketik 0 untuk keluar\n";
+        cout << "Atas Nama Pesanan : ";
+        getline(cin, atasNama);
 
-    while (true)
-    {
-        int tombol = _getch();
+        if (atasNama == "0") {
+            clearScreen();
+            menuUtama();
+        }
 
-        if (tombol == 27) { //esc
-            cout << endl;
+        if (atasNama.empty()) {
+            cout << "\nNama tidak boleh kosong! Tekan Enter untuk ulang...";
+            cin.get();
+            continue;
+        }
+
+        clearScreen();
+        cout << "Lanjutkan sebagai " << atasNama << "?\n";
+        cout << "(y = Ya / n = Ulang / 0 = Keluar) : ";
+
+        string pilihan;
+        getline(cin, pilihan);
+
+        if (pilihan == "0") {
+            clearScreen();
             return;
         }
-
-        if (tombol == 13) { //enter
-            cout << endl;
-        break;
+        if (pilihan == "y" || pilihan == "Y") {
+            clearScreen();
+            break;
         }
+        
     }
-    
+
     do {
         tampilkanmenu();
 
@@ -241,14 +230,10 @@ void prosesPesan() {
             continue;
         }
 
-        // kasih nama pelanggan
-
         // Simpan pesanan
-        listKeranjang[jumlahItem].nama_menu =
-            listMenu[pilihanMenu - 1].nama_menu;
-
+        listKeranjang[jumlahItem].nama_menu_keranjang = listMenu[pilihanMenu - 1].nama_menu;
         listKeranjang[jumlahItem].porsi = porsi;
-
+        listMenu[pilihanMenu - 1].stok -= porsi;
         listKeranjang[jumlahItem].harga_menu = listMenu[pilihanMenu - 1].harga;
         int subtotal = porsi * listMenu[pilihanMenu - 1].harga;
         totalHarga += subtotal;
@@ -281,7 +266,7 @@ void prosesPesan() {
     for (int i = 0; i < jumlahItem; i++) {
         int subtotal = listKeranjang[i].porsi * listKeranjang[i].harga_menu;
 
-        cout << i + 1 << ". " << listKeranjang[i].nama_menu << " x"
+        cout << i + 1 << ". " << listKeranjang[i].nama_menu_keranjang << " x"
              << listKeranjang[i].porsi << " = Rp" << subtotal << endl;
     }
 
@@ -292,6 +277,30 @@ void prosesPesan() {
     pauseFunc();
     detailPesanan(jumlahItem, totalHarga, pilihLayanan(), atasNama);
 }
+
+// Fungsi tampilan daftar menu
+void tampilkanmenu() {
+    clearScreen(); // Menggunakan clearScreen() agar konsisten dengan utils.h
+
+    garis('=', 53);
+    cout << "                DAFTAR MENU WARTEGIN\n";
+    garis('=', 53);
+    cout << "No\tNama Menu\t\tHarga\t\tStok\n";
+    garis('-', 53);
+
+    for (int i = 0; i < jumlah_menu; i++) {
+        cout << i + 1 << "\t" << listMenu[i].nama_menu << "\t\t"
+             << "Rp" << listMenu[i].harga << "\t\t";
+
+        if (listMenu[i].stok > 0) {
+            cout << listMenu[i].stok << endl;
+        } else {
+            cout << "Habis" << endl;
+        }
+    }
+    garis('=', 53);
+}
+
 // tampilan menu wartegin
 void menuawal() {
     int pilihan;
