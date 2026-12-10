@@ -1,8 +1,8 @@
 CMakeFiles/WartegIn.dir/src/admin.cpp.obj: \
- C:\Users\Raditya\Downloads\WartegIn\src\admin.cpp \
- C:\Users\Raditya\Downloads\WartegIn\src\header/admin.h \
- C:\Users\Raditya\Downloads\WartegIn\src\header/app_data.h \
- C:\Users\Raditya\Downloads\WartegIn\src\header/models.h \
+ C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\admin.cpp \
+ C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\header/admin.h \
+ C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\header/app_data.h \
+ C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\header/models.h \
  C:/msys64/ucrt64/include/c++/16.1.0/string \
  C:/msys64/ucrt64/include/c++/16.1.0/bits/requires_hosted.h \
  C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/c++config.h \
@@ -159,7 +159,7 @@ CMakeFiles/WartegIn.dir/src/admin.cpp.obj: \
  C:/msys64/ucrt64/include/c++/16.1.0/bits/istream.tcc \
  C:/msys64/ucrt64/include/c++/16.1.0/bits/sstream.tcc \
  C:/msys64/ucrt64/include/c++/16.1.0/iostream \
- C:\Users\Raditya\Downloads\WartegIn\src\header/customer.h \
+ C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\header/customer.h \
  C:/msys64/ucrt64/include/conio.h \
  C:/msys64/ucrt64/include/sec_api/conio_s.h \
- C:\Users\Raditya\Downloads\WartegIn\src\header/utils.h
+ C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\header/utils.h

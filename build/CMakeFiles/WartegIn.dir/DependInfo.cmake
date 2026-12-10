@@ -8,11 +8,11 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "C:/Users/Raditya/Downloads/WartegIn/main.cpp" "CMakeFiles/WartegIn.dir/main.cpp.obj" "gcc" "CMakeFiles/WartegIn.dir/main.cpp.obj.d"
-  "C:/Users/Raditya/Downloads/WartegIn/src/admin.cpp" "CMakeFiles/WartegIn.dir/src/admin.cpp.obj" "gcc" "CMakeFiles/WartegIn.dir/src/admin.cpp.obj.d"
-  "C:/Users/Raditya/Downloads/WartegIn/src/customer.cpp" "CMakeFiles/WartegIn.dir/src/customer.cpp.obj" "gcc" "CMakeFiles/WartegIn.dir/src/customer.cpp.obj.d"
-  "C:/Users/Raditya/Downloads/WartegIn/src/utils/app_data.cpp" "CMakeFiles/WartegIn.dir/src/utils/app_data.cpp.obj" "gcc" "CMakeFiles/WartegIn.dir/src/utils/app_data.cpp.obj.d"
-  "C:/Users/Raditya/Downloads/WartegIn/src/utils/utils.cpp" "CMakeFiles/WartegIn.dir/src/utils/utils.cpp.obj" "gcc" "CMakeFiles/WartegIn.dir/src/utils/utils.cpp.obj.d"
+  "C:/Users/kppda/OneDrive/Pictures/UAS/WartegIn/main.cpp" "CMakeFiles/WartegIn.dir/main.cpp.obj" "gcc" "CMakeFiles/WartegIn.dir/main.cpp.obj.d"
+  "C:/Users/kppda/OneDrive/Pictures/UAS/WartegIn/src/admin.cpp" "CMakeFiles/WartegIn.dir/src/admin.cpp.obj" "gcc" "CMakeFiles/WartegIn.dir/src/admin.cpp.obj.d"
+  "C:/Users/kppda/OneDrive/Pictures/UAS/WartegIn/src/customer.cpp" "CMakeFiles/WartegIn.dir/src/customer.cpp.obj" "gcc" "CMakeFiles/WartegIn.dir/src/customer.cpp.obj.d"
+  "C:/Users/kppda/OneDrive/Pictures/UAS/WartegIn/src/utils/app_data.cpp" "CMakeFiles/WartegIn.dir/src/utils/app_data.cpp.obj" "gcc" "CMakeFiles/WartegIn.dir/src/utils/app_data.cpp.obj.d"
+  "C:/Users/kppda/OneDrive/Pictures/UAS/WartegIn/src/utils/utils.cpp" "CMakeFiles/WartegIn.dir/src/utils/utils.cpp.obj" "gcc" "CMakeFiles/WartegIn.dir/src/utils/utils.cpp.obj.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

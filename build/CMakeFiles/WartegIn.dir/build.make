@@ -52,10 +52,10 @@ RM = "C:\Program Files\CMake\bin\cmake.exe" -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = C:\Users\Raditya\Downloads\WartegIn
+CMAKE_SOURCE_DIR = C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = C:\Users\Raditya\Downloads\WartegIn\build
+CMAKE_BINARY_DIR = C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\build
 
 # Include any dependencies generated for this target.
 include CMakeFiles/WartegIn.dir/depend.make
@@ -73,78 +73,78 @@ CMakeFiles/WartegIn.dir/codegen:
 
 CMakeFiles/WartegIn.dir/src/customer.cpp.obj: CMakeFiles/WartegIn.dir/flags.make
 CMakeFiles/WartegIn.dir/src/customer.cpp.obj: CMakeFiles/WartegIn.dir/includes_CXX.rsp
-CMakeFiles/WartegIn.dir/src/customer.cpp.obj: C:/Users/Raditya/Downloads/WartegIn/src/customer.cpp
+CMakeFiles/WartegIn.dir/src/customer.cpp.obj: C:/Users/kppda/OneDrive/Pictures/UAS/WartegIn/src/customer.cpp
 CMakeFiles/WartegIn.dir/src/customer.cpp.obj: CMakeFiles/WartegIn.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Raditya\Downloads\WartegIn\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/WartegIn.dir/src/customer.cpp.obj"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WartegIn.dir/src/customer.cpp.obj -MF CMakeFiles\WartegIn.dir\src\customer.cpp.obj.d -o CMakeFiles\WartegIn.dir\src\customer.cpp.obj -c C:\Users\Raditya\Downloads\WartegIn\src\customer.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/WartegIn.dir/src/customer.cpp.obj"
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WartegIn.dir/src/customer.cpp.obj -MF CMakeFiles\WartegIn.dir\src\customer.cpp.obj.d -o CMakeFiles\WartegIn.dir\src\customer.cpp.obj -c C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\customer.cpp
 
 CMakeFiles/WartegIn.dir/src/customer.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/WartegIn.dir/src/customer.cpp.i"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\Raditya\Downloads\WartegIn\src\customer.cpp > CMakeFiles\WartegIn.dir\src\customer.cpp.i
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\customer.cpp > CMakeFiles\WartegIn.dir\src\customer.cpp.i
 
 CMakeFiles/WartegIn.dir/src/customer.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/WartegIn.dir/src/customer.cpp.s"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\Raditya\Downloads\WartegIn\src\customer.cpp -o CMakeFiles\WartegIn.dir\src\customer.cpp.s
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\customer.cpp -o CMakeFiles\WartegIn.dir\src\customer.cpp.s
 
 CMakeFiles/WartegIn.dir/src/admin.cpp.obj: CMakeFiles/WartegIn.dir/flags.make
 CMakeFiles/WartegIn.dir/src/admin.cpp.obj: CMakeFiles/WartegIn.dir/includes_CXX.rsp
-CMakeFiles/WartegIn.dir/src/admin.cpp.obj: C:/Users/Raditya/Downloads/WartegIn/src/admin.cpp
+CMakeFiles/WartegIn.dir/src/admin.cpp.obj: C:/Users/kppda/OneDrive/Pictures/UAS/WartegIn/src/admin.cpp
 CMakeFiles/WartegIn.dir/src/admin.cpp.obj: CMakeFiles/WartegIn.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Raditya\Downloads\WartegIn\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/WartegIn.dir/src/admin.cpp.obj"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WartegIn.dir/src/admin.cpp.obj -MF CMakeFiles\WartegIn.dir\src\admin.cpp.obj.d -o CMakeFiles\WartegIn.dir\src\admin.cpp.obj -c C:\Users\Raditya\Downloads\WartegIn\src\admin.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/WartegIn.dir/src/admin.cpp.obj"
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WartegIn.dir/src/admin.cpp.obj -MF CMakeFiles\WartegIn.dir\src\admin.cpp.obj.d -o CMakeFiles\WartegIn.dir\src\admin.cpp.obj -c C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\admin.cpp
 
 CMakeFiles/WartegIn.dir/src/admin.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/WartegIn.dir/src/admin.cpp.i"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\Raditya\Downloads\WartegIn\src\admin.cpp > CMakeFiles\WartegIn.dir\src\admin.cpp.i
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\admin.cpp > CMakeFiles\WartegIn.dir\src\admin.cpp.i
 
 CMakeFiles/WartegIn.dir/src/admin.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/WartegIn.dir/src/admin.cpp.s"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\Raditya\Downloads\WartegIn\src\admin.cpp -o CMakeFiles\WartegIn.dir\src\admin.cpp.s
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\admin.cpp -o CMakeFiles\WartegIn.dir\src\admin.cpp.s
 
 CMakeFiles/WartegIn.dir/src/utils/app_data.cpp.obj: CMakeFiles/WartegIn.dir/flags.make
 CMakeFiles/WartegIn.dir/src/utils/app_data.cpp.obj: CMakeFiles/WartegIn.dir/includes_CXX.rsp
-CMakeFiles/WartegIn.dir/src/utils/app_data.cpp.obj: C:/Users/Raditya/Downloads/WartegIn/src/utils/app_data.cpp
+CMakeFiles/WartegIn.dir/src/utils/app_data.cpp.obj: C:/Users/kppda/OneDrive/Pictures/UAS/WartegIn/src/utils/app_data.cpp
 CMakeFiles/WartegIn.dir/src/utils/app_data.cpp.obj: CMakeFiles/WartegIn.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Raditya\Downloads\WartegIn\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/WartegIn.dir/src/utils/app_data.cpp.obj"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WartegIn.dir/src/utils/app_data.cpp.obj -MF CMakeFiles\WartegIn.dir\src\utils\app_data.cpp.obj.d -o CMakeFiles\WartegIn.dir\src\utils\app_data.cpp.obj -c C:\Users\Raditya\Downloads\WartegIn\src\utils\app_data.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/WartegIn.dir/src/utils/app_data.cpp.obj"
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WartegIn.dir/src/utils/app_data.cpp.obj -MF CMakeFiles\WartegIn.dir\src\utils\app_data.cpp.obj.d -o CMakeFiles\WartegIn.dir\src\utils\app_data.cpp.obj -c C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\utils\app_data.cpp
 
 CMakeFiles/WartegIn.dir/src/utils/app_data.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/WartegIn.dir/src/utils/app_data.cpp.i"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\Raditya\Downloads\WartegIn\src\utils\app_data.cpp > CMakeFiles\WartegIn.dir\src\utils\app_data.cpp.i
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\utils\app_data.cpp > CMakeFiles\WartegIn.dir\src\utils\app_data.cpp.i
 
 CMakeFiles/WartegIn.dir/src/utils/app_data.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/WartegIn.dir/src/utils/app_data.cpp.s"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\Raditya\Downloads\WartegIn\src\utils\app_data.cpp -o CMakeFiles\WartegIn.dir\src\utils\app_data.cpp.s
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\utils\app_data.cpp -o CMakeFiles\WartegIn.dir\src\utils\app_data.cpp.s
 
 CMakeFiles/WartegIn.dir/src/utils/utils.cpp.obj: CMakeFiles/WartegIn.dir/flags.make
 CMakeFiles/WartegIn.dir/src/utils/utils.cpp.obj: CMakeFiles/WartegIn.dir/includes_CXX.rsp
-CMakeFiles/WartegIn.dir/src/utils/utils.cpp.obj: C:/Users/Raditya/Downloads/WartegIn/src/utils/utils.cpp
+CMakeFiles/WartegIn.dir/src/utils/utils.cpp.obj: C:/Users/kppda/OneDrive/Pictures/UAS/WartegIn/src/utils/utils.cpp
 CMakeFiles/WartegIn.dir/src/utils/utils.cpp.obj: CMakeFiles/WartegIn.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Raditya\Downloads\WartegIn\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/WartegIn.dir/src/utils/utils.cpp.obj"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WartegIn.dir/src/utils/utils.cpp.obj -MF CMakeFiles\WartegIn.dir\src\utils\utils.cpp.obj.d -o CMakeFiles\WartegIn.dir\src\utils\utils.cpp.obj -c C:\Users\Raditya\Downloads\WartegIn\src\utils\utils.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/WartegIn.dir/src/utils/utils.cpp.obj"
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WartegIn.dir/src/utils/utils.cpp.obj -MF CMakeFiles\WartegIn.dir\src\utils\utils.cpp.obj.d -o CMakeFiles\WartegIn.dir\src\utils\utils.cpp.obj -c C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\utils\utils.cpp
 
 CMakeFiles/WartegIn.dir/src/utils/utils.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/WartegIn.dir/src/utils/utils.cpp.i"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\Raditya\Downloads\WartegIn\src\utils\utils.cpp > CMakeFiles\WartegIn.dir\src\utils\utils.cpp.i
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\utils\utils.cpp > CMakeFiles\WartegIn.dir\src\utils\utils.cpp.i
 
 CMakeFiles/WartegIn.dir/src/utils/utils.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/WartegIn.dir/src/utils/utils.cpp.s"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\Raditya\Downloads\WartegIn\src\utils\utils.cpp -o CMakeFiles\WartegIn.dir\src\utils\utils.cpp.s
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src\utils\utils.cpp -o CMakeFiles\WartegIn.dir\src\utils\utils.cpp.s
 
 CMakeFiles/WartegIn.dir/main.cpp.obj: CMakeFiles/WartegIn.dir/flags.make
 CMakeFiles/WartegIn.dir/main.cpp.obj: CMakeFiles/WartegIn.dir/includes_CXX.rsp
-CMakeFiles/WartegIn.dir/main.cpp.obj: C:/Users/Raditya/Downloads/WartegIn/main.cpp
+CMakeFiles/WartegIn.dir/main.cpp.obj: C:/Users/kppda/OneDrive/Pictures/UAS/WartegIn/main.cpp
 CMakeFiles/WartegIn.dir/main.cpp.obj: CMakeFiles/WartegIn.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Raditya\Downloads\WartegIn\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/WartegIn.dir/main.cpp.obj"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WartegIn.dir/main.cpp.obj -MF CMakeFiles\WartegIn.dir\main.cpp.obj.d -o CMakeFiles\WartegIn.dir\main.cpp.obj -c C:\Users\Raditya\Downloads\WartegIn\main.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/WartegIn.dir/main.cpp.obj"
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WartegIn.dir/main.cpp.obj -MF CMakeFiles\WartegIn.dir\main.cpp.obj.d -o CMakeFiles\WartegIn.dir\main.cpp.obj -c C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\main.cpp
 
 CMakeFiles/WartegIn.dir/main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/WartegIn.dir/main.cpp.i"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\Raditya\Downloads\WartegIn\main.cpp > CMakeFiles\WartegIn.dir\main.cpp.i
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\main.cpp > CMakeFiles\WartegIn.dir\main.cpp.i
 
 CMakeFiles/WartegIn.dir/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/WartegIn.dir/main.cpp.s"
-	C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\Raditya\Downloads\WartegIn\main.cpp -o CMakeFiles\WartegIn.dir\main.cpp.s
+	C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\main.cpp -o CMakeFiles\WartegIn.dir\main.cpp.s
 
 # Object files for target WartegIn
 WartegIn_OBJECTS = \
@@ -166,7 +166,7 @@ WartegIn.exe: CMakeFiles/WartegIn.dir/build.make
 WartegIn.exe: CMakeFiles/WartegIn.dir/linkLibs.rsp
 WartegIn.exe: CMakeFiles/WartegIn.dir/objects1.rsp
 WartegIn.exe: CMakeFiles/WartegIn.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\Raditya\Downloads\WartegIn\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX executable WartegIn.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX executable WartegIn.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\WartegIn.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -178,6 +178,6 @@ CMakeFiles/WartegIn.dir/clean:
 .PHONY : CMakeFiles/WartegIn.dir/clean
 
 CMakeFiles/WartegIn.dir/depend:
-	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" C:\Users\Raditya\Downloads\WartegIn C:\Users\Raditya\Downloads\WartegIn C:\Users\Raditya\Downloads\WartegIn\build C:\Users\Raditya\Downloads\WartegIn\build C:\Users\Raditya\Downloads\WartegIn\build\CMakeFiles\WartegIn.dir\DependInfo.cmake "--color=$(COLOR)" WartegIn
+	$(CMAKE_COMMAND) -E cmake_depends "MinGW Makefiles" C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\build C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\build C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\build\CMakeFiles\WartegIn.dir\DependInfo.cmake "--color=$(COLOR)" WartegIn
 .PHONY : CMakeFiles/WartegIn.dir/depend
 

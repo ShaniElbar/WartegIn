@@ -1,8 +1,8 @@
 CMakeFiles/WartegIn.dir/main.cpp.obj: \
- C:\Users\Raditya\Downloads\WartegIn\main.cpp \
- C:\Users\Raditya\Downloads\WartegIn\src/header/customer.h \
- C:\Users\Raditya\Downloads\WartegIn\src/header/app_data.h \
- C:\Users\Raditya\Downloads\WartegIn\src/header/models.h \
+ C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\main.cpp \
+ C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src/header/customer.h \
+ C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src/header/app_data.h \
+ C:\Users\kppda\OneDrive\Pictures\UAS\WartegIn\src/header/models.h \
  C:/msys64/ucrt64/include/c++/16.1.0/string \
  C:/msys64/ucrt64/include/c++/16.1.0/bits/requires_hosted.h \
  C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/c++config.h \
