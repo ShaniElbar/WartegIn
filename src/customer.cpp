@@ -4,6 +4,7 @@
 #include "header/utils.h"
 #include <iomanip>
 #include <iostream>
+#include <list>
 #include <string>
 #include <vector>
 
@@ -253,14 +254,20 @@ void prosesPesan() {
             continue;
         }
 
-        // Simpan pesanan
-        listKeranjang[jumlahItem].nama_menu_keranjang = listMenu[pilihanMenu - 1].nama_menu;
-        listKeranjang[jumlahItem].porsi = porsi;
-        listMenu[pilihanMenu - 1].stok -= porsi;
-        listKeranjang[jumlahItem].harga_menu = listMenu[pilihanMenu - 1].harga;
+        int duplikatMenu = checkIsItemAvailableInCart(listMenu[pilihanMenu - 1].nama_menu);
+
+        if (duplikatMenu >= 0) {
+            listKeranjang[duplikatMenu].porsi += porsi;
+        } else {
+            listKeranjang[jumlahItem].nama_menu_keranjang = listMenu[pilihanMenu - 1].nama_menu;
+            listKeranjang[jumlahItem].porsi = porsi;
+            listMenu[pilihanMenu - 1].stok -= porsi;
+            listKeranjang[jumlahItem].harga_menu = listMenu[pilihanMenu - 1].harga;
+            jumlahItem++;
+        }
+
         int subtotal = porsi * listMenu[pilihanMenu - 1].harga;
         totalHarga += subtotal;
-        jumlahItem++;
 
         cout << "\nPesanan berhasil ditambahkan!\n";
         cout << "Subtotal: Rp" << subtotal << endl;
@@ -299,6 +306,16 @@ void prosesPesan() {
 
     pauseFunc();
     detailPesanan(jumlahItem, totalHarga, pilihLayanan(), atasNama);
+}
+
+int checkIsItemAvailableInCart(string nama_menu) {
+    int legthKeranjang = sizeof(listKeranjang) / sizeof(listKeranjang[0]);
+
+    for (int i = 0; i < legthKeranjang; i++) {
+        if (listKeranjang[i].nama_menu_keranjang == nama_menu) return i;
+    }
+
+    return -1;
 }
 
 // Fungsi tampilan daftar menu

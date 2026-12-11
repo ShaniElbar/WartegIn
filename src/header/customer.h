@@ -10,3 +10,4 @@ void prosesPesan();
 void menuawal();
 int pilihLayanan();
 void rincian(Transaksi trx, int jumlahItem, int total, Keranjang listKeranjang[]);
+int checkIsItemAvailableInCart(std::string nama_menu);
